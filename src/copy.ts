@@ -53,27 +53,21 @@ export const ON_THE_SIDE: Item[] = [
 
 // Option D: three proof items for the first screen. Each result line uses only
 // figures already on the resume; where no figure exists, the line reads whole without one.
-export type Proof = { title: string; result: string; href: string };
+export type Proof = { title: string; result: string; href?: string };
 
 export const PROOF: Proof[] = [
 	{
 		title: 'AI shopping assistant at Tire Rack',
-		result: 'Led the technical build: about 30 releases in 12 weeks. It answers questions about the page, finds orders, and hands off to a live rep.',
+		result: 'I led the technical build. It answers questions about the page you are on, finds orders, and hands off to a live rep.',
 		href: '#assistant',
 	},
 	{
 		title: 'AI review summarization',
 		result: 'Architected and deployed it for 150,000+ product reviews a month.',
-		href: '#also',
 	},
 	{
 		title: 'Agents that ship real work',
-		result: 'Claude Code agents take tickets to pull requests, with review before merge and cost tracking on every run.',
+		result: 'Claude Code agents take my tickets to pull requests, with review before merge and cost tracking on every run, and my team uses the workflow too.',
 		href: '#agents',
 	},
 ];
-
-export const REVIEW_SUMMARIES: Item = {
-	title: 'AI review summarization',
-	body: 'Architected and deployed AI review summarization for 150,000+ product reviews a month.',
-};
