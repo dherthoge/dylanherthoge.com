@@ -11,11 +11,14 @@ interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	/* Page background in each theme, for the mobile browser bar. */
+	bgDark?: string;
+	bgLight?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const { title, description, image = FallbackImage, bgDark = '#14110d', bgLight = '#faf7f2' } = Astro.props;
 
 const siteHref = Astro.site?.href;
 
@@ -108,7 +111,7 @@ const schema = {
 <!-- theme-color sets the iOS Safari / Android Chrome chrome color so the
      status bar and bottom safe-area match the page background. Updated
      dynamically in the pre-paint script + the toggle handler. -->
-<meta name="theme-color" id="theme-color-meta" content="#14110d" />
+<meta name="theme-color" id="theme-color-meta" content={bgDark} data-dark={bgDark} data-light={bgLight} />
 
 <!-- Theme: set data-theme BEFORE first paint to avoid a flash of wrong theme.
      Default to dark for new visitors; respect localStorage if they've toggled. -->
@@ -119,7 +122,7 @@ const schema = {
 			var theme = stored || 'dark';
 			document.documentElement.setAttribute('data-theme', theme);
 			var meta = document.getElementById('theme-color-meta');
-			if (meta) meta.setAttribute('content', theme === 'dark' ? '#14110d' : '#faf7f2');
+			if (meta) meta.setAttribute('content', meta.getAttribute('data-' + theme));
 		} catch (e) {
 			document.documentElement.setAttribute('data-theme', 'dark');
 		}
