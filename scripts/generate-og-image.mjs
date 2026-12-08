@@ -1,12 +1,12 @@
 // Render the 1200x630 share image to public/img/dylan-herthoge-share.jpg: the whole studio photo (scaled, never
 // cropped) beside the name and title, in option A's colours and self-hosted fonts.
-// Needs the dev server running, because it borrows the page's own font setup.
-//   node scripts/generate-og-image.mjs [http://127.0.0.1:4411/]
+// Needs the dev server running, because it borrows the page's own font setup. Run from the repo root after images:headshot.
+//   npm run dev, then: npm run images:share -- http://localhost:4321/
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { readFileSync } from 'node:fs';
 
-const base = process.argv[2] || 'http://127.0.0.1:4411/';
+const base = process.argv[2] || 'http://localhost:4321/';
 const photo = 'data:image/jpeg;base64,' + readFileSync('public/img/dylan-herthoge-portrait.jpg').toString('base64');
 
 const card = `

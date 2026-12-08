@@ -1,6 +1,7 @@
 // Crops and resizes the studio headshot into the site's copies. Crop and resize only: no filters or retouching.
 // sharp drops EXIF, GPS, and every other metadata block unless asked to keep it, so the outputs carry none.
-//   node scripts/generate-headshot.mjs <headshot.jpeg> [<profile-out-dir>]
+// Run from the repo root. The source is the 2000x2500 studio photo, kept outside the repo.
+//   npm run images:headshot -- <headshot.jpeg> [<profile-out-dir>]
 import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
