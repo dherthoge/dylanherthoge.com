@@ -15,7 +15,7 @@ export const LEDE =
 export const CURRENT = {
 	title: 'AI shopping assistant at Tire Rack',
 	body:
-		'A conversational shopping assistant on the main retail site. Customers describe what they actually need, like a quiet highway tire for a long commute or something that keeps them on the road and out of a tree lawn in the winter, and get a real recommendation instead of decoding treadwear grades and speed ratings. It now answers questions about the page you are on, looks up orders, and hands off to a live rep. I lead the technical work on it. It handled about 46,000 chats in November, up from about 6,000 in September, and has had about 95 production releases since launch in December 2025.',
+		'A conversational shopping assistant on the main retail site. Customers describe what they actually need, like a quiet highway tire for a long commute or something that keeps them on the road and out of a tree lawn in the winter, and get a real recommendation instead of decoding treadwear grades and speed ratings. It now answers questions about the page you are on, looks up orders, and hands off to a live rep. I lead the technical work on it. It handled about 46,000 chats in November 2026, up from about 6,000 in September, and has had about 95 production releases since launch in December 2025.',
 	tryIt: 'Try it: open any tire page on tirerack.com and click Live Chat on the right edge.',
 	// html: same words, with tirerack.com linked to the home page.
 	tryItHtml:
@@ -27,7 +27,7 @@ export type Item = { title: string; titleHref?: string; body: string };
 export const ALSO_BUILDING: Item[] = [
 	{
 		title: 'AI quality checks',
-		body: 'Built a quality process for the AI assistant: about 450 automated test cases across 8 areas must pass before anything merges, and tester, customer, and automated feedback land in one review queue, with about 1,000 items from about 20 testers so far.',
+		body: 'Built a quality process for the AI assistant: about 450 automated test cases across 8 areas must pass before anything merges, and about 1,000 feedback items from about 20 testers, customers, and automated checks have gone through one review queue.',
 	},
 	{
 		title: 'Agents that ship real work',
@@ -58,7 +58,7 @@ export type Proof = { title: string; result: string; href?: string };
 export const PROOF: Proof[] = [
 	{
 		title: 'AI shopping assistant at Tire Rack',
-		result: 'I led the technical build. About 46,000 chats in November, up from about 6,000 in September, across about 95 production releases.',
+		result: 'I led the technical build. It handled about 46,000 chats in November 2026, up from about 6,000 in September, and has had about 95 production releases since launch.',
 		href: '#assistant',
 	},
 	{
