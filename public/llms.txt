@@ -17,7 +17,7 @@
 - An AI-assisted workflow for his own engineering (Claude Code agents that take tickets to pull requests, with review before merge and cost tracking on every run), which he shares with his team.
 - Reliability work for the assistant on AWS: CloudWatch monitoring, alerting, failover testing, and Amazon Bedrock rate limiting.
 - Personal project: a multi-agent Claude Code system that runs his side projects end to end. An orchestrator hands tickets to parallel AI workers, every change gets an independent review, and hard spend limits keep cost in check.
-- Round the Bend (live since November 2026): he built and runs the website and online store for his dad's local-history show. Shoppers check out with Square; his family manages products, stock, and shipping labels from an admin he built on Firebase.
+- Round the Bend (https://roundthebendnowandthen.com): he built and runs the website and online store for his dad's local-history show. Shoppers check out with Square; his family manages products, stock, and shipping labels from an admin he built on Firebase.
 
 ## Skills
 
