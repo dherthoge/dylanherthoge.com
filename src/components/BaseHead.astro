@@ -44,7 +44,7 @@ const schema = {
 			givenName: 'Dylan',
 			familyName: 'Herthoge',
 			url: siteHref,
-			jobTitle: 'Full-Stack Developer II',
+			jobTitle: 'Senior IT Software Engineer',
 			worksFor: {
 				'@type': 'Organization',
 				name: 'Tire Rack',
@@ -54,16 +54,16 @@ const schema = {
 			knowsAbout: [
 				'Software engineering',
 				'Conversational AI',
-				'E-commerce',
-				'Full-stack web development',
+				'LLM evaluation',
+				'AI-assisted software development',
+				'Amazon Web Services',
 				'TypeScript',
-				'Astro',
 			],
 			homeLocation: {
 				'@type': 'Place',
 				address: {
 					'@type': 'PostalAddress',
-					addressLocality: 'Mishawaka',
+					addressLocality: 'South Bend',
 					addressRegion: 'IN',
 					addressCountry: 'US',
 				},
@@ -150,7 +150,7 @@ const schema = {
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
 <!-- Register the service worker so Chrome/Edge consider the site
-     PWA-installable (sw.js is intentionally passthrough — see the file). -->
+     PWA-installable (sw.js is intentionally passthrough, see the file). -->
 <script is:inline>
 	if ('serviceWorker' in navigator) {
 		window.addEventListener('load', () => {

@@ -15,15 +15,13 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			<h1 class="display">Dylan<br />Herthoge.</h1>
 			<hr class="rule" />
 			<p class="eyebrow role">
-				Full-Stack Developer II @
+				Senior IT Software Engineer @
 				<a href="https://www.tirerack.com" target="_blank" rel="noopener">Tire Rack</a>
 			</p>
 
 			<p class="lede">
-				Lately I've been building a conversational interface — figuring
-				out how to make a website feel less like a catalog and more like
-				a knowledgeable salesperson who happens to know everything in
-				the warehouse.
+				I build customer-facing AI products, and the evals, review
+				gates, and agent tooling that keep them honest.
 			</p>
 
 			<h2 class="eyebrow section">
@@ -50,14 +48,49 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			</p>
 
 			<p>
-				A conversational shopping assistant in the spirit of Amazon's
-				"alexa for shopping." The goal is to let customers describe
-				what they actually need — a quiet highway tire for a long
-				commute, something that will keep them on the road and not a
-				tree lawn in the winter — and get a real recommendation
-				instead of decoding treadwear scores and speed ratings to
-				guess at the right pick.
+				A conversational shopping assistant on the main retail site.
+				Customers describe what they actually need, like a quiet
+				highway tire for a long commute or something that keeps them
+				on the road and out of a tree lawn in the winter, and get a
+				real recommendation instead of decoding treadwear grades and
+				speed ratings. It now answers questions about the page you are
+				on, looks up orders, and hands off to a live rep.
 			</p>
+
+			<h2 class="eyebrow section plain">Also building</h2>
+			<ul class="work">
+				<li>
+					<span class="work-title">AI quality loop.</span>
+					A tester browser extension, a triage inbox that clusters
+					feedback from testers, customers, and automated judges, and
+					an eval gate that has to pass before a change merges.
+				</li>
+				<li>
+					<span class="work-title">Agents that ship real work.</span>
+					Claude Code agents that take a ticket to a pull request,
+					with adversarial review before merge and cost tracking on
+					every run.
+				</li>
+				<li>
+					<span class="work-title">Running it in production.</span>
+					Monitoring, paging alarms, backup-region failover tests, and
+					rate limits checked against real traffic.
+				</li>
+			</ul>
+
+			<h2 class="eyebrow section plain">On the side</h2>
+			<ul class="work">
+				<li>
+					<span class="work-title">A two-machine Claude Code setup.</span>
+					Cost-tiered agents, spend limits, and a few hundred automated
+					checks that run under the shell macOS ships.
+				</li>
+				<li>
+					<span class="work-title">Round the Bend.</span>
+					An online shop for a family business, built on Firebase and
+					Square.
+				</li>
+			</ul>
 		</main>
 	</body>
 </html>
@@ -115,6 +148,23 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		color: var(--ink-faint);
 		font-style: italic;
 		margin-left: 0.4em;
+	}
+	.plain {
+		display: block;
+		color: var(--ink-faint);
+		margin-top: 2.5em;
+	}
+	.work {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.work li {
+		margin-bottom: 1em;
+	}
+	.work-title {
+		font-weight: 600;
+		color: var(--ink);
 	}
 	.aside .upright {
 		font-style: normal;
