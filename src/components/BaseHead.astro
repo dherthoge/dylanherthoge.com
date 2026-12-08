@@ -153,7 +153,7 @@ const schema = {
 <link rel="canonical" href={canonicalURL} />
 
 <!-- Primary Meta Tags -->
-<title>{title}</title>
+<title>{import.meta.env.DEV ? `DEV · ${title}` : title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 
