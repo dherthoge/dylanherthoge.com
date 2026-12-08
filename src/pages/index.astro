@@ -3,8 +3,6 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AgentDiagram from '../components/AgentDiagram.astro';
-import { Image } from 'astro:assets';
-import rtb from '../assets/work/rtb-desktop.png';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { ROLE, EMPLOYER, EMPLOYER_URL, LOCATION, EMAIL, GITHUB, LINKEDIN, CURRENT, ALSO_BUILDING, ON_THE_SIDE, PROOF, REVIEW_SUMMARIES } from '../copy';
 const [agents, roundTheBend] = ON_THE_SIDE;
@@ -68,7 +66,11 @@ const workflow = ALSO_BUILDING[1];
 				<h2 class="label">On the side</h2>
 				<h3 id="rtb-h" class="title"><a href={roundTheBend.titleHref}>{roundTheBend.title}</a></h3>
 				<a class="shot" href={roundTheBend.titleHref} aria-label="Round the Bend website, home page">
-					<Image src={rtb} alt="The Round the Bend home page: the show's logo above the Nostalgia Shop, Videos, and Podcast sections" widths={[640, 1280]} sizes="(min-width: 760px) 680px, 100vw" />
+					<picture>
+						<source type="image/avif" sizes="(min-width: 760px) 712px, 100vw" srcset="/img/round-the-bend-680.avif 680w, /img/round-the-bend-1360.avif 1360w" />
+						<source type="image/webp" sizes="(min-width: 760px) 712px, 100vw" srcset="/img/round-the-bend-680.webp 680w, /img/round-the-bend-1360.webp 1360w" />
+						<img src="/img/round-the-bend-1360.jpg" width="1360" height="850" loading="lazy" decoding="async" alt="The Round the Bend home page: the show's logo above the Nostalgia Shop, Videos, and Podcast sections" />
+					</picture>
 				</a>
 				<p>{roundTheBend.body}</p>
 			</section>
