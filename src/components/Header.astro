@@ -4,7 +4,14 @@ import { GITHUB, LINKEDIN, EMAIL } from '../copy';
 ---
 <header class="top">
 	<div class="bar">
-		<a class="mark" href="/">Dylan Herthoge</a>
+		<div class="who">
+			<picture>
+				<source type="image/avif" srcset="/img/dylan-herthoge-36.avif 1x, /img/dylan-herthoge-72.avif 2x, /img/dylan-herthoge-108.avif 3x" />
+				<source type="image/webp" srcset="/img/dylan-herthoge-36.webp 1x, /img/dylan-herthoge-72.webp 2x, /img/dylan-herthoge-108.webp 3x" />
+				<img class="face" src="/img/dylan-herthoge-72.jpg" srcset="/img/dylan-herthoge-36.jpg 1x, /img/dylan-herthoge-72.jpg 2x, /img/dylan-herthoge-108.jpg 3x" width="36" height="36" alt="Dylan Herthoge" loading="eager" decoding="async" />
+			</picture>
+			<a class="mark" href="/">Dylan Herthoge</a>
+		</div>
 		<nav aria-label="Elsewhere">
 			<a href={GITHUB} rel="noopener">GitHub</a>
 			<a href={LINKEDIN} rel="noopener">LinkedIn</a>
@@ -16,8 +23,12 @@ import { GITHUB, LINKEDIN, EMAIL } from '../copy';
 <style>
 	.top { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--rule); }
 	.bar { max-width: 1120px; margin: 0 auto; padding: 4px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-	.mark { font-family: var(--font-display); font-size: 1.15rem; font-style: italic; text-decoration: none; }
+	.who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+	.face { display: block; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--rule); }
+	.mark { white-space: nowrap; font-family: var(--font-display); font-size: 1.15rem; font-style: italic; text-decoration: none; }
 	nav { display: flex; align-items: center; gap: 4px; }
 	nav a { font-size: 0.875rem; color: var(--ink-soft); text-decoration: none; padding: 12px 10px; }
-	@media (max-width: 480px) { .bar { padding: 4px 12px; } nav a { padding: 12px 6px; font-size: 0.8125rem; } .mark { font-size: 1rem; } }
+	@media (max-width: 480px) { .bar { padding: 4px 12px; } nav a { padding: 12px 5px; font-size: 0.8125rem; } .mark { font-size: 1rem; } .bar { gap: 8px; } .who { gap: 6px; } .face { width: 30px; height: 30px; } }
+	/* Below 380px the photo would push the nav off the edge; the name and links win. */
+	@media (max-width: 379px) { .face { display: none; } }
 </style>
