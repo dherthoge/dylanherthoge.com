@@ -12,10 +12,11 @@
 
 ## What he builds
 
-- A customer-facing AI shopping assistant on the Tire Rack retail site: he led its technical build and release, including page-aware answers, order lookup, and hand-off to a live rep.
-- An AI quality system: a tester browser extension, a triage inbox that clusters feedback from testers, customers, and automated judges (LLM-as-judge), and an eval gate required before merge.
-- AI-assisted engineering with agents: Claude Code agents that take tickets to pull requests, adversarial review before merge, and per-run cost tracking.
-- Production reliability for AI services on AWS: CloudWatch monitoring, alerting, failover testing, and Amazon Bedrock rate limiting.
+- A customer-facing AI shopping assistant on the Tire Rack retail site: he led its technical build and release. It answers questions about the page you are on, looks up orders, and hands off to a live rep.
+- A quality process for that assistant: tester, customer, and automated feedback land in one review queue, and automated evals must pass before a change merges.
+- An AI-assisted workflow for his own engineering (Claude Code agents that take tickets to pull requests, with review before merge and cost tracking on every run), which he shares with his team.
+- Reliability work for the assistant on AWS: CloudWatch monitoring, alerting, failover testing, and Amazon Bedrock rate limiting.
+- Personal project: a multi-agent Claude Code system that runs his side projects end to end. An orchestrator hands tickets to parallel AI workers, every change gets an independent review, and hard spend limits keep cost in check.
 
 ## Skills
 
