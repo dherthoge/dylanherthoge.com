@@ -88,7 +88,7 @@ import { ROLE, EMPLOYER, EMPLOYER_URL, LEDE, CURRENT, ALSO_BUILDING, ON_THE_SIDE
 	}
 	/* Beside the text from 960px: the portrait sits in the same 3fr column as the section labels below. */
 	@media (min-width: 960px) {
-		.intro { display: grid; grid-template-columns: 3fr 9fr; gap: 48px; align-items: start; }
+		.intro { display: grid; grid-template-columns: minmax(0, 3fr) 9fr; gap: 48px; align-items: start; }
 		.portrait { width: 240px; max-width: 100%; margin: 0; }
 	}
 </style>

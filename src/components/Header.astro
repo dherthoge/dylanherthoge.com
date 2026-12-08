@@ -20,4 +20,6 @@ import { GITHUB, LINKEDIN, EMAIL } from '../copy';
 	nav { display: flex; align-items: center; gap: 4px; }
 	nav a { font-size: 0.875rem; color: var(--ink-soft); text-decoration: none; padding: 12px 10px; }
 	@media (max-width: 480px) { .bar { padding: 4px 12px; } nav a { padding: 12px 5px; font-size: 0.8125rem; } .mark { font-size: 1rem; } .bar { gap: 8px; } }
+	/* Below 380px the name may wrap to two lines so the links and toggle never push the page sideways. */
+	@media (max-width: 379px) { .mark { white-space: normal; min-width: 0; line-height: 1.15; } }
 </style>
