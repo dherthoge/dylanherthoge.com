@@ -15,7 +15,7 @@ export const LEDE =
 export const CURRENT = {
 	title: 'AI shopping assistant at Tire Rack',
 	body:
-		'A conversational shopping assistant on the main retail site. Customers describe what they actually need, like a quiet highway tire for a long commute or something that keeps them on the road and out of a tree lawn in the winter, and get a real recommendation instead of decoding treadwear grades and speed ratings. It now answers questions about the page you are on, looks up orders, and hands off to a live rep. I lead the technical work on it. It handled about 46,000 chats in November 2026, up from about 6,000 in September, and has had about 95 production releases since launch in December 2025.',
+		'A conversational shopping assistant on the main retail site. Customers describe what they actually need, like a quiet highway tire for a long commute or something that keeps them on the road and out of a tree lawn in the winter, and get a real recommendation instead of decoding treadwear grades and speed ratings. It now answers questions about the page you are on, looks up orders, and hands off to a live rep. I lead the technical work on it. It handled about 46,000 chats in November 2026, up from about 6,000 in September, and has shipped to production every week or two since launch.',
 	tryIt: 'Try it: open any tire page on tirerack.com and click Live Chat on the right edge.',
 	// html: same words, with tirerack.com linked to the home page.
 	tryItHtml:
@@ -58,7 +58,7 @@ export type Proof = { title: string; result: string; href?: string };
 export const PROOF: Proof[] = [
 	{
 		title: 'AI shopping assistant at Tire Rack',
-		result: 'I led the technical build. It handled about 46,000 chats in November 2026, up from about 6,000 in September, and has had about 95 production releases since launch.',
+		result: 'I led the technical build. It handled about 46,000 chats in November 2026, up from about 6,000 in September, and has shipped to production every week or two since launch.',
 		href: '#assistant',
 	},
 	{

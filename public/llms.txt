@@ -12,7 +12,7 @@
 
 ## What he builds
 
-- A customer-facing AI shopping assistant on the Tire Rack retail site: he leads the technical work on it and led its launch in December 2025. It answers questions about the page you are on, looks up orders, and hands off to a live rep. It handled about 46,000 chats in November 2026, up from about 6,000 in September. It has had about 95 production releases since launch.
+- A customer-facing AI shopping assistant on the Tire Rack retail site: he leads the technical work on it and led its launch. It answers questions about the page you are on, looks up orders, and hands off to a live rep. It handled about 46,000 chats in November 2026, up from about 6,000 in September. It has shipped to production every week or two since launch.
 - AI review summarization on the Tire Rack site: he architected and deployed AI summaries of customer product reviews.
 - A quality process for that assistant: about 450 automated test cases across 8 areas must pass before a change merges, and about 1,000 feedback items from about 20 testers, customers, and automated checks have gone through one review queue.
 - An AI-assisted workflow for his own engineering (Claude Code agents that take tickets to pull requests, with review before merge and cost tracking on every run), which he shares with his team. His merged pull requests went from about 35 a month to about 200 a month.
