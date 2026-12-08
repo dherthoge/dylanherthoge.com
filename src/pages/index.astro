@@ -14,8 +14,8 @@ import { ROLE, EMPLOYER, EMPLOYER_URL, LEDE, CURRENT, ALSO_BUILDING, ON_THE_SIDE
 		<Header />
 		<main>
 			<section class="intro">
-				<p class="role">Dylan Herthoge, {ROLE} at <a href={EMPLOYER_URL} rel="noopener">{EMPLOYER}</a></p>
-				<h1>I build customer&#8209;facing AI products, and the evals, review steps, and agent tooling that keep them <em>honest.</em></h1>
+				<h1 class="role">Dylan Herthoge, {ROLE} at <a href={EMPLOYER_URL} rel="noopener">{EMPLOYER}</a></h1>
+				<p class="display">I build <span class="nw">customer-facing</span> AI products, and the evals, review steps, and agent tooling that keep them <em>honest.</em></p>
 			</section>
 
 			<section class="row">
@@ -57,9 +57,10 @@ import { ROLE, EMPLOYER, EMPLOYER_URL, LEDE, CURRENT, ALSO_BUILDING, ON_THE_SIDE
 <style>
 	main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 	.intro { padding: 96px 0 80px; border-bottom: 1px solid var(--rule); }
-	.role { margin: 0 0 24px; font-size: 0.9375rem; color: var(--ink-soft); }
-	h1 { margin: 0; max-width: 21ch; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.25rem, 1.2rem + 4.2vw, 4.5rem); line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
-	h1 em { color: var(--accent); }
+	.role { margin: 0 0 24px; font-family: var(--font-body); font-weight: 400; font-size: 0.9375rem; color: var(--ink-soft); }
+	.nw { white-space: nowrap; }
+	.display { margin: 0; max-width: 21ch; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.25rem, 1.2rem + 4.2vw, 4.5rem); line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
+	.display em { color: var(--accent); }
 	.row { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 48px 0; border-bottom: 1px solid var(--rule); }
 	.row:last-child { border-bottom: 0; }
 	h2 { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.25rem; color: var(--ink-faint); }

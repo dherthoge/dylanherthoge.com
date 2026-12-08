@@ -12,13 +12,15 @@ interface Props {
 	/* Share image under public/, 1200x630. */
 	image?: string;
 	/* Page background in each theme, for the mobile browser bar. */
+	/* Browser tab text: specific part first, site name last (house tab rule). */
+	tabTitle?: string;
 	bgDark?: string;
 	bgLight?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = '/dylan-herthoge.png', bgDark = '#14110d', bgLight = '#faf7f2' } = Astro.props;
+const { title, description, tabTitle = `${JOB_TITLE} · ${PERSON_NAME}`, image = '/dylan-herthoge.png', bgDark = '#14110d', bgLight = '#faf7f2' } = Astro.props;
 
 const siteHref = Astro.site?.href;
 
@@ -155,7 +157,7 @@ const schema = {
 <!-- Primary Meta Tags -->
 <!-- Tab title follows the house rule (specific part first, site name last, DEV marker locally);
      og:title and meta title keep the full name-first line for previews and search. -->
-<title>{`${import.meta.env.DEV ? 'DEV · ' : ''}${JOB_TITLE} · ${PERSON_NAME}`}</title>
+<title>{`${import.meta.env.DEV ? 'DEV · ' : ''}${tabTitle}`}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 
