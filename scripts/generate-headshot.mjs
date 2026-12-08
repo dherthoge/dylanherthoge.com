@@ -23,11 +23,12 @@ for (const w of [160, 240, 320, 480, 720]) {
 	await sharp(src).resize(w, h).webp({ quality: 80 }).toFile(`${out}/dylan-herthoge-4x5-${w}.webp`);
 	await sharp(src).resize(w, h).jpeg({ quality: 82, mozjpeg: true }).toFile(`${out}/dylan-herthoge-4x5-${w}.jpg`);
 }
-// Square copy for the JSON-LD Person image.
-await sharp(src).extract(PROFILE).resize(800, 800).jpeg({ quality: 85, mozjpeg: true }).toFile(`${out}/dylan-herthoge-800.jpg`);
+// The square JSON-LD Person image (public/img/dylan-herthoge-800.jpg) is no longer made here. It is the tighter crop
+// Dylan picked on 8 Dec 2026 (photo-tight-1208/tight.jpg), copied in as is, so a rerun of this script leaves it alone.
 // Whole photo, uncropped, for the share card (630 tall at 2x).
 await sharp(src).resize(1008, 1260).jpeg({ quality: 88, mozjpeg: true }).toFile(`${out}/dylan-herthoge-portrait.jpg`);
 
+// The profile copies below still use the older, looser PROFILE box. The LinkedIn photo is now photo-tight-1208/tight.jpg.
 if (profileDir) {
 	for (const px of [800, 400]) {
 		await sharp(src).extract(PROFILE).resize(px, px).jpeg({ quality: 92, mozjpeg: true }).toFile(path.join(profileDir, `profile-${px}.jpg`));
