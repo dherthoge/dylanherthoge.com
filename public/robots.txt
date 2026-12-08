@@ -1,5 +1,7 @@
 # Every crawler is welcome, including AI search and training crawlers.
 # The named groups below say so explicitly for the main AI agents.
+# A named bot reads only its own group, so any future Disallow under *
+# must be repeated in the named group too.
 User-agent: *
 Allow: /
 
