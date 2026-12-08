@@ -1,6 +1,6 @@
 # Dylan Herthoge
 
-> Senior IT Software Engineer at Tire Rack in South Bend, Indiana. Software engineer building customer-facing AI products, AI agents, and the LLM evals and review gates behind them.
+> Senior IT Software Engineer at Tire Rack in South Bend, Indiana. Software engineer building customer-facing AI products, AI agents, and the LLM evals and review steps behind them.
 
 ## Who he is
 

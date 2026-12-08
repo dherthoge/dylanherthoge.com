@@ -8,7 +8,7 @@ export const PERSON_NAME = 'Dylan Herthoge';
 export const JOB_TITLE = 'Senior IT Software Engineer';
 export const EMPLOYER = 'Tire Rack';
 export const ONE_LINE =
-	'Software engineer building customer-facing AI products, AI agents, and the LLM evals and review gates behind them';
+	'Software engineer building customer-facing AI products, AI agents, and the LLM evals and review steps behind them';
 
 export const SITE_TITLE = `${PERSON_NAME}, ${JOB_TITLE} at ${EMPLOYER}`;
 export const SITE_DESCRIPTION = `${PERSON_NAME}, ${JOB_TITLE} at ${EMPLOYER} in South Bend, Indiana. ${ONE_LINE}.`;
