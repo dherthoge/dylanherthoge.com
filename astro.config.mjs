@@ -30,16 +30,16 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'EB Garamond',
+      name: 'Newsreader',
       cssVariable: '--font-display',
-      weights: [400, 500, 600],
+      weights: [400, 500],
       styles: ['normal', 'italic'],
       subsets: ['latin'],
       fallbacks: ['Iowan Old Style', 'Georgia', 'serif'],
     },
     {
       provider: fontProviders.google(),
-      name: 'Inter Tight',
+      name: 'IBM Plex Sans',
       cssVariable: '--font-body',
       weights: [400, 500, 600],
       styles: ['normal'],
@@ -47,6 +47,8 @@ export default defineConfig({
       fallbacks: ['-apple-system', 'system-ui', 'sans-serif'],
     },
   ],
+
+  devToolbar: { enabled: false },
 
   adapter: cloudflare(),
 });

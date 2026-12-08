@@ -1,162 +1,79 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { ROLE, EMPLOYER, EMPLOYER_URL, LEDE, CURRENT, ALSO_BUILDING, ON_THE_SIDE } from '../copy';
 ---
-
 <!doctype html>
 <html lang="en-US">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} bgDark="#121412" bgLight="#f6f3ec" />
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1 class="display">Dylan<br />Herthoge.</h1>
-			<hr class="rule" />
-			<p class="eyebrow role">
-				Senior IT Software Engineer @
-				<a href="https://www.tirerack.com" target="_blank" rel="noopener">Tire Rack</a>
-			</p>
+			<section class="intro">
+				<p class="role">Dylan Herthoge, {ROLE} at <a href={EMPLOYER_URL} rel="noopener">{EMPLOYER}</a></p>
+				<h1>I build customer&#8209;facing AI products, and the evals, review steps, and agent tooling that keep them <em>honest.</em></h1>
+			</section>
 
-			<p class="lede">
-				I build customer-facing AI products, and the evals, review
-				steps, and agent tooling that keep them honest.
-			</p>
+			<section class="row">
+				<h2>Currently</h2>
+				<div class="col">
+					<h3 class="lead-title">{CURRENT.title}</h3>
+					<p class="body-lg">{CURRENT.body}</p>
+					<p class="try">{CURRENT.tryIt}</p>
+				</div>
+			</section>
 
-			<h2 class="eyebrow section">
-				<svg class="burst" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-					<g fill="currentColor">
-						<path d="M 12,1.6 Q 12.7,5.0 13.0,7.2 Q 12.6,8.2 12.3,9.2 L 11.7,9.2 Q 11.4,8.2 11.0,7.2 Q 11.3,5.0 12,1.6 Z" transform="rotate(2 12 12)" />
-						<path d="M 12,2.0 Q 12.5,4.8 12.9,7.5 Q 12.5,8.4 12.25,9.4 L 11.75,9.4 Q 11.5,8.4 11.1,7.5 Q 11.5,4.8 12,2.0 Z" transform="rotate(37 12 12)" />
-						<path d="M 12,1.4 Q 12.8,5.2 13.1,7.0 Q 12.65,8.0 12.35,9.0 L 11.65,9.0 Q 11.35,8.0 10.9,7.0 Q 11.2,5.2 12,1.4 Z" transform="rotate(73 12 12)" />
-						<path d="M 12,1.8 Q 12.6,4.6 13.0,7.4 Q 12.55,8.3 12.3,9.3 L 11.7,9.3 Q 11.45,8.3 11.0,7.4 Q 11.4,4.6 12,1.8 Z" transform="rotate(109 12 12)" />
-						<path d="M 12,2.1 Q 12.55,5.0 12.85,7.1 Q 12.5,8.1 12.25,9.1 L 11.75,9.1 Q 11.5,8.1 11.15,7.1 Q 11.45,5.0 12,2.1 Z" transform="rotate(143 12 12)" />
-						<path d="M 12,1.5 Q 12.75,5.3 13.05,7.3 Q 12.6,8.3 12.3,9.3 L 11.7,9.3 Q 11.4,8.3 10.95,7.3 Q 11.25,5.3 12,1.5 Z" transform="rotate(181 12 12)" />
-						<path d="M 12,2.0 Q 12.6,4.9 12.95,7.4 Q 12.55,8.4 12.3,9.4 L 11.7,9.4 Q 11.45,8.4 11.05,7.4 Q 11.4,4.9 12,2.0 Z" transform="rotate(216 12 12)" />
-						<path d="M 12,1.7 Q 12.7,5.1 13.0,7.2 Q 12.6,8.2 12.3,9.2 L 11.7,9.2 Q 11.4,8.2 11.0,7.2 Q 11.3,5.1 12,1.7 Z" transform="rotate(254 12 12)" />
-						<path d="M 12,1.9 Q 12.55,4.7 12.9,7.5 Q 12.5,8.5 12.25,9.5 L 11.75,9.5 Q 11.5,8.5 11.1,7.5 Q 11.45,4.7 12,1.9 Z" transform="rotate(289 12 12)" />
-						<path d="M 12,1.6 Q 12.65,5.2 13.05,7.0 Q 12.6,8.0 12.3,9.0 L 11.7,9.0 Q 11.4,8.0 10.95,7.0 Q 11.35,5.2 12,1.6 Z" transform="rotate(323 12 12)" />
-					</g>
-				</svg>
-				<span>Currently</span>
-			</h2>
+			<section class="row">
+				<h2>Also building</h2>
+				<div class="col">
+					{ALSO_BUILDING.map((i) => (
+						<article class="entry">
+							<h3>{i.title}</h3>
+							<p>{i.body}</p>
+						</article>
+					))}
+				</div>
+			</section>
 
-			<p class="project-title">
-				AI shopping assistant at Tire Rack
-			</p>
-
-			<p>
-				A conversational shopping assistant on the main retail site.
-				Customers describe what they actually need, like a quiet
-				highway tire for a long commute or something that keeps them
-				on the road and out of a tree lawn in the winter, and get a
-				real recommendation instead of decoding treadwear grades and
-				speed ratings. It now answers questions about the page you are
-				on, looks up orders, and hands off to a live rep. I lead the
-				technical work on it.
-			</p>
-
-			<h2 class="eyebrow section plain">Also building</h2>
-			<ul class="work">
-				<li>
-					<span class="work-title">AI quality checks.</span>
-					Built a quality process for the AI assistant: tester,
-					customer, and automated feedback land in one review queue,
-					and automated evals must pass before anything merges.
-				</li>
-				<li>
-					<span class="work-title">Agents that ship real work.</span>
-					Built an AI-assisted workflow for my own engineering
-					(Claude Code agents that take tickets to pull requests, with
-					review before merge and cost tracking on every run) and
-					share it with my team.
-				</li>
-				<li>
-					<span class="work-title">Running it in production.</span>
-					Keeping a customer-facing AI service reliable, with
-					monitoring, alerting, and regular reliability testing.
-				</li>
-			</ul>
-
-			<h2 class="eyebrow section plain">On the side</h2>
-			<ul class="work">
-				<li>
-					<span class="work-title">A multi-agent Claude Code system.</span>
-					Personal project: it runs my side projects end to end. An
-					orchestrator hands tickets to parallel AI workers, every
-					change gets an independent review, and hard spend limits
-					keep cost in check.
-				</li>
-				<li>
-					<span class="work-title"><a href="https://roundthebendnowandthen.com">Round the Bend</a>.</span>
-					I built and run the website and online store for my dad's local-history show. Shoppers
-					check out with Square; my family manages products, stock,
-					and shipping labels from an admin I built on Firebase.
-				</li>
-			</ul>
+			<section class="row">
+				<h2>On the side</h2>
+				<div class="col">
+					{ON_THE_SIDE.map((i) => (
+						<article class="entry">
+							<h3>{i.titleHref ? <a href={i.titleHref}>{i.title}</a> : i.title}</h3>
+							<p>{i.body}</p>
+						</article>
+					))}
+				</div>
+			</section>
 		</main>
+		<Footer />
 	</body>
 </html>
-
 <style>
-	.display {
-		margin-top: 0;
-		font-weight: 500;
-	}
-	.role {
-		margin-top: 0;
-		margin-bottom: 1.5em;
-	}
-	.role a {
-		color: var(--ink-faint);
-		font-weight: 600;
-		letter-spacing: 0.18em;
-	}
-	.lede {
-		font-family: var(--font-display);
-		font-size: 1.4rem;
-		line-height: 1.35;
-		font-weight: 400;
-		color: var(--ink);
-		margin-bottom: 1.5em;
-		max-width: 30ch;
-		letter-spacing: -0.005em;
-	}
-	.section {
-		margin-top: 2em;
-		margin-bottom: 0.75em;
-		color: var(--rust);
-		display: inline-flex;
-		align-items: center;
-		gap: 0.55em;
-	}
-	.burst {
-		display: block;
-		flex-shrink: 0;
-	}
-	.project-title {
-		font-family: var(--font-display);
-		font-size: 1.5rem;
-		font-weight: 500;
-		margin-bottom: 0.5em;
-		letter-spacing: -0.01em;
-	}
-	.plain {
-		display: block;
-		color: var(--ink-faint);
-		margin-top: 2.5em;
-	}
-	.work {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-	.work li {
-		margin-bottom: 1em;
-	}
-	.work-title {
-		font-weight: 600;
-		color: var(--ink);
+	main { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+	.intro { padding: 96px 0 80px; border-bottom: 1px solid var(--rule); }
+	.role { margin: 0 0 24px; font-size: 0.9375rem; color: var(--ink-soft); }
+	h1 { margin: 0; max-width: 21ch; font-family: var(--font-display); font-weight: 400; font-size: clamp(2.25rem, 1.2rem + 4.2vw, 4.5rem); line-height: 1.06; letter-spacing: -0.02em; text-wrap: balance; }
+	h1 em { color: var(--accent); }
+	.row { display: grid; grid-template-columns: 1fr; gap: 12px; padding: 48px 0; border-bottom: 1px solid var(--rule); }
+	.row:last-child { border-bottom: 0; }
+	h2 { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.25rem; color: var(--ink-faint); }
+	.col { max-width: 62ch; }
+	.lead-title { margin: 0 0 12px; font-family: var(--font-display); font-weight: 500; font-size: 2rem; line-height: 1.15; letter-spacing: -0.01em; }
+	.body-lg { margin: 0; font-size: 1.0625rem; color: var(--ink-soft); }
+	.try { margin: 20px 0 0; padding-left: 16px; font-family: var(--font-display); font-style: italic; font-size: 1.1875rem; color: var(--ink); box-shadow: inset 2px 0 0 var(--accent); }
+	.entry + .entry { margin-top: 32px; }
+	.entry h3 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 500; font-size: 1.375rem; line-height: 1.25; }
+	.entry p { margin: 0; color: var(--ink-soft); }
+	.entry h3 a { display: inline-block; padding: 11px 0; margin: -11px 0; }
+	@media (min-width: 720px) {
+		.intro { padding: 144px 0 112px; }
+		.row { grid-template-columns: 3fr 9fr; gap: 48px; padding: 64px 0; }
+		h2 { position: sticky; top: 88px; align-self: start; }
 	}
 </style>

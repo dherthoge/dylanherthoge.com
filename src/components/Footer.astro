@@ -1,27 +1,10 @@
 ---
-const today = new Date();
+import { LOCATION } from '../copy';
 ---
-
 <footer>
-	<div class="inner">
-		<span class="eyebrow">© {today.getFullYear()} Dylan Herthoge</span>
-		<span class="eyebrow muted">South Bend, IN</span>
-	</div>
+	<div class="inner"><span>© {new Date().getFullYear()} Dylan Herthoge</span><span>{LOCATION}</span></div>
 </footer>
-
 <style>
-	footer {
-		border-top: 1px solid var(--rule);
-		padding: 2em 1em;
-		margin-top: 4em;
-	}
-	.inner {
-		max-width: 680px;
-		margin: 0 auto;
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 1em;
-	}
-	.muted { color: var(--ink-faint); }
+	footer { border-top: 1px solid var(--rule); margin-top: 96px; }
+	.inner { max-width: 1120px; margin: 0 auto; padding: 32px 24px; display: flex; justify-content: space-between; gap: 16px; font-size: 0.8125rem; color: var(--ink-faint); }
 </style>
