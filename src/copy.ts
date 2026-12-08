@@ -35,7 +35,7 @@ export const ALSO_BUILDING: Item[] = [
 	},
 	{
 		title: 'Running it in production',
-		body: 'I also lead its reliability work on AWS, including tested failover to a backup region and alerts that keep paging on-call until someone responds.',
+		body: 'Lead the AI assistant\'s reliability work on AWS, including tested failover to a backup region and alerts that keep paging on-call until someone responds.',
 	},
 ];
 

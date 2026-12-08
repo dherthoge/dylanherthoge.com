@@ -16,7 +16,7 @@
 - AI review summarization on the Tire Rack site: he architected and deployed AI summaries of customer product reviews.
 - A quality process for that assistant: about 450 automated test cases across 8 areas must pass before a change merges, and about 1,000 feedback items from about 20 testers, customers, and automated checks have gone through one review queue.
 - An AI-assisted workflow for his own engineering (Claude Code agents that take tickets to pull requests, with review before merge and cost tracking on every run), which he shares with his team. His merged pull requests went from about 35 a month to about 200 a month.
-- Lead its reliability work on AWS: tested failover to a backup region, alerts that keep paging on-call until someone responds, and traffic limits tuned from real data.
+- Reliability work for that assistant on AWS: tested failover to a backup region, alerts that keep paging on-call until someone responds, and traffic limits tuned from real data.
 - Personal project: a multi-agent Claude Code system that runs his side projects end to end. An orchestrator hands tickets to parallel AI workers, every change gets an independent review, and hard spend limits keep cost in check.
 - Round the Bend (https://roundthebendnowandthen.com): he built and runs the website and online store for his dad's local-history show. Shoppers check out with Square; his family manages products, stock, and shipping labels from an admin he built on Firebase.
 
