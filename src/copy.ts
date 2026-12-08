@@ -67,7 +67,7 @@ export const PROOF: Proof[] = [
 	},
 	{
 		title: 'Agents that ship real work',
-		result: 'Claude Code agents take my tickets to pull requests, with review before merge and cost tracking on every run, and my team uses the workflow too.',
+		result: 'Claude Code agents take my tickets to pull requests, with review before merge and cost tracking on every run. I built it for my own engineering and share it with my team.',
 		href: '#agents',
 	},
 ];
