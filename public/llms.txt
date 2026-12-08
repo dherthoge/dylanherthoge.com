@@ -12,17 +12,17 @@
 
 ## What he builds
 
-- A customer-facing AI shopping assistant on the Tire Rack retail site: he leads the technical work on it and led its launch. It answers questions about the page you are on, looks up orders, and hands off to a live rep.
-- AI review summarization on the Tire Rack site: he architected and deployed it for 150,000+ product reviews a month.
-- A quality process for that assistant: tester, customer, and automated feedback land in one review queue, and automated evals must pass before a change merges.
-- An AI-assisted workflow for his own engineering (Claude Code agents that take tickets to pull requests, with review before merge and cost tracking on every run), which he shares with his team.
-- Reliability work for the assistant on AWS: CloudWatch monitoring, alerting, failover testing, and Amazon Bedrock rate limiting.
+- A customer-facing AI shopping assistant on the Tire Rack retail site: he leads the technical work on it and led its launch in December 2025. It answers questions about the page you are on, looks up orders, and hands off to a live rep. It handled about 46,000 chats in November 2026, up from about 6,000 in September, over about 95 production releases.
+- AI review summarization on the Tire Rack site: he architected and deployed AI summaries of customer product reviews.
+- A quality process for that assistant: about 450 automated test cases across 8 areas must pass before a change merges, and tester, customer, and automated feedback land in one review queue (about 1,000 items from about 20 testers).
+- An AI-assisted workflow for his own engineering (Claude Code agents that take tickets to pull requests, with review before merge and cost tracking on every run), which he shares with his team. His merged pull requests went from about 35 a month to about 200 a month.
+- Reliability work for the assistant on AWS: alarms text, then call every 2 minutes until someone responds; failover to a backup region is tested; and Amazon Bedrock rate limiting.
 - Personal project: a multi-agent Claude Code system that runs his side projects end to end. An orchestrator hands tickets to parallel AI workers, every change gets an independent review, and hard spend limits keep cost in check.
 - Round the Bend (https://roundthebendnowandthen.com): he built and runs the website and online store for his dad's local-history show. Shoppers check out with Square; his family manages products, stock, and shipping labels from an admin he built on Firebase.
 
 ## Skills
 
-AI agents, Claude Code, Amazon Bedrock (AgentCore), LLM evaluation, Langfuse, prompt engineering, AWS (ECS, Lambda, CloudFormation, DynamoDB, and EventBridge), TypeScript, Node.js, React, and MySQL.
+AI agents, Claude Code, Amazon Bedrock (AgentCore), LLM evaluation, prompt engineering, AWS (ECS, Lambda, CloudFormation, and EventBridge), TypeScript, Node.js, React, and MySQL.
 
 ## Links
 

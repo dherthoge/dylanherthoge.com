@@ -15,7 +15,7 @@ export const LEDE =
 export const CURRENT = {
 	title: 'AI shopping assistant at Tire Rack',
 	body:
-		'A conversational shopping assistant on the main retail site. Customers describe what they actually need, like a quiet highway tire for a long commute or something that keeps them on the road and out of a tree lawn in the winter, and get a real recommendation instead of decoding treadwear grades and speed ratings. It now answers questions about the page you are on, looks up orders, and hands off to a live rep. I lead the technical work on it.',
+		'A conversational shopping assistant on the main retail site. Customers describe what they actually need, like a quiet highway tire for a long commute or something that keeps them on the road and out of a tree lawn in the winter, and get a real recommendation instead of decoding treadwear grades and speed ratings. It now answers questions about the page you are on, looks up orders, and hands off to a live rep. I lead the technical work on it. It handled about 46,000 chats in November, up from about 6,000 in September, and has had about 95 production releases since launch in December 2025.',
 	tryIt: 'Try it: open any tire page on tirerack.com and click Live Chat on the right edge.',
 	// html: same words, with tirerack.com linked to the home page.
 	tryItHtml:
@@ -27,15 +27,15 @@ export type Item = { title: string; titleHref?: string; body: string };
 export const ALSO_BUILDING: Item[] = [
 	{
 		title: 'AI quality checks',
-		body: 'Built a quality process for the AI assistant: tester, customer, and automated feedback land in one review queue, and automated evals must pass before anything merges.',
+		body: 'Built a quality process for the AI assistant: about 450 automated test cases across 8 areas must pass before anything merges, and tester, customer, and automated feedback land in one review queue, with about 1,000 items from about 20 testers so far.',
 	},
 	{
 		title: 'Agents that ship real work',
-		body: 'Built an AI-assisted workflow for my own engineering (Claude Code agents that take tickets to pull requests, with review before merge and cost tracking on every run) and share it with my team.',
+		body: 'Built an AI-assisted workflow for my own engineering (Claude Code agents that take tickets to pull requests, with review before merge and cost tracking on every run) and share it with my team. My merged pull requests went from about 35 a month to about 200 a month.',
 	},
 	{
 		title: 'Running it in production',
-		body: 'Keeping a customer-facing AI service reliable, with monitoring, alerting, and regular reliability testing.',
+		body: 'Keeping a customer-facing AI service reliable: alarms text, then call every 2 minutes until someone responds, and failover to a backup region is tested.',
 	},
 ];
 
@@ -52,22 +52,22 @@ export const ON_THE_SIDE: Item[] = [
 ];
 
 // Option D: three proof items for the first screen. Each result line uses only
-// figures already on the resume; where no figure exists, the line reads whole without one.
+// measured figures; where no figure exists, the line reads whole without one.
 export type Proof = { title: string; result: string; href?: string };
 
 export const PROOF: Proof[] = [
 	{
 		title: 'AI shopping assistant at Tire Rack',
-		result: 'I led the technical build. It answers questions about the page you are on, finds orders, and hands off to a live rep.',
+		result: 'I led the technical build. About 46,000 chats in November, up from about 6,000 in September, across about 95 production releases.',
 		href: '#assistant',
 	},
 	{
 		title: 'AI review summarization',
-		result: 'Architected and deployed it for 150,000+ product reviews a month.',
+		result: 'Architected and deployed AI summaries of customer product reviews on the Tire Rack site.',
 	},
 	{
 		title: 'Agents that ship real work',
-		result: 'Claude Code agents take my tickets to pull requests, with review before merge and cost tracking on every run. I built it for my own engineering and share it with my team.',
+		result: 'Claude Code agents take my tickets to pull requests, with review before merge and cost tracking on every run. I built it for my own engineering and share it with my team. My merged pull requests went from about 35 a month to about 200.',
 		href: '#agents',
 	},
 ];
