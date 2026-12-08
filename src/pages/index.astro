@@ -23,7 +23,7 @@ import { ROLE, EMPLOYER, EMPLOYER_URL, LEDE, CURRENT, ALSO_BUILDING, ON_THE_SIDE
 				<div class="col">
 					<h3 class="lead-title">{CURRENT.title}</h3>
 					<p class="body-lg">{CURRENT.body}</p>
-					<p class="try">{CURRENT.tryIt}</p>
+					<p class="try" set:html={CURRENT.tryItHtml} />
 				</div>
 			</section>
 

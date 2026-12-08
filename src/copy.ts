@@ -4,7 +4,7 @@
 export const ROLE = 'Senior IT Software Engineer';
 export const EMPLOYER = 'Tire Rack';
 export const EMPLOYER_URL = 'https://www.tirerack.com';
-export const LOCATION = 'South Bend, IN';
+export const LOCATION = 'Mishawaka, IN';
 export const EMAIL = 'dylanherthoge@outlook.com';
 export const GITHUB = 'https://github.com/dherthoge';
 export const LINKEDIN = 'https://www.linkedin.com/in/dylanherthoge';
@@ -17,6 +17,9 @@ export const CURRENT = {
 	body:
 		'A conversational shopping assistant on the main retail site. Customers describe what they actually need, like a quiet highway tire for a long commute or something that keeps them on the road and out of a tree lawn in the winter, and get a real recommendation instead of decoding treadwear grades and speed ratings. It now answers questions about the page you are on, looks up orders, and hands off to a live rep. I lead the technical work on it.',
 	tryIt: 'Try it: open any tire page on tirerack.com and click Live Chat on the right edge.',
+	// html: same words, with tirerack.com linked to the home page.
+	tryItHtml:
+		'Try it: open any tire page on <a href="https://www.tirerack.com" rel="noopener">tirerack.com</a> and click Live Chat on the right edge.',
 };
 
 export type Item = { title: string; titleHref?: string; body: string };

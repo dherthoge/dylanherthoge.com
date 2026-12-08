@@ -1,12 +1,12 @@
 # Dylan Herthoge
 
-> Senior IT Software Engineer at Tire Rack in South Bend, Indiana. Software engineer building customer-facing AI products, AI agents, and the LLM evals and review steps behind them.
+> Senior IT Software Engineer at Tire Rack in Mishawaka, IN. Software engineer building customer-facing AI products, AI agents, and the LLM evals and review steps behind them.
 
 ## Who he is
 
 - Name: Dylan Herthoge
 - Title: Senior IT Software Engineer at Tire Rack (October 2026 to present). Earlier at Tire Rack: Full Stack Engineer II (July 2024 to October 2026) and Junior Full Stack Developer (July 2023 to July 2024).
-- Location: South Bend, Indiana, United States
+- Location: Mishawaka, IN, United States
 - Education: B.S. in Computer Science, Indiana University, minor in mathematics (2023)
 - Certifications: AWS Certified DevOps Engineer (Professional), AWS Certified Solutions Architect (Associate), and AWS Certified Machine Learning (Specialty)
 
