@@ -5,7 +5,7 @@ import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import { Font } from 'astro:assets';
 import FallbackImage from '../assets/og-default.png';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, PERSON_NAME, JOB_TITLE, EMPLOYER, ONE_LINE } from '../consts';
 
 interface Props {
 	title: string;
@@ -26,7 +26,7 @@ const schema = {
 			'@type': 'WebSite',
 			'@id': `${siteHref}#website`,
 			url: siteHref,
-			name: SITE_TITLE,
+			name: PERSON_NAME,
 			description: SITE_DESCRIPTION,
 			inLanguage: 'en-US',
 		},
@@ -40,34 +40,58 @@ const schema = {
 		{
 			'@type': 'Person',
 			'@id': `${siteHref}#person`,
-			name: 'Dylan Herthoge',
+			name: PERSON_NAME,
 			givenName: 'Dylan',
 			familyName: 'Herthoge',
 			url: siteHref,
-			jobTitle: 'Senior IT Software Engineer',
+			jobTitle: JOB_TITLE,
 			worksFor: {
 				'@type': 'Organization',
-				name: 'Tire Rack',
+				name: EMPLOYER,
 				url: 'https://www.tirerack.com',
 			},
-			description: SITE_DESCRIPTION,
+			description: ONE_LINE,
 			knowsAbout: [
-				'Software engineering',
+				'AI agents',
 				'Conversational AI',
 				'LLM evaluation',
 				'AI-assisted software development',
+				'Claude Code',
+				'Amazon Bedrock',
 				'Amazon Web Services',
 				'TypeScript',
 			],
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'South Bend',
+				addressRegion: 'Indiana',
+				addressCountry: 'US',
+			},
 			homeLocation: {
 				'@type': 'Place',
+				name: 'South Bend, Indiana',
 				address: {
 					'@type': 'PostalAddress',
 					addressLocality: 'South Bend',
-					addressRegion: 'IN',
+					addressRegion: 'Indiana',
 					addressCountry: 'US',
 				},
 			},
+			alumniOf: {
+				'@type': 'CollegeOrUniversity',
+				name: 'Indiana University',
+				url: 'https://www.iu.edu',
+			},
+			hasCredential: [
+				'AWS Certified DevOps Engineer - Professional',
+				'AWS Certified Solutions Architect - Associate',
+				'AWS Certified Machine Learning - Specialty',
+			].map((name) => ({
+				'@type': 'EducationalOccupationalCredential',
+				name,
+				credentialCategory: 'certification',
+				recognizedBy: { '@type': 'Organization', name: 'Amazon Web Services' },
+			})),
 			sameAs: [
 				'https://github.com/dherthoge',
 				'https://www.linkedin.com/in/dylanherthoge',
@@ -111,7 +135,8 @@ const schema = {
 <link rel="apple-touch-icon" sizes="192x192" href="/favicon-192.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="apple-mobile-web-app-title" content="Dylan H." />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="sitemap" href="/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 
 <!-- Fonts: served from our own origin (Astro bundles them at build time).
      Preload the WOFF2 so they're available for first paint. -->
@@ -130,21 +155,25 @@ const schema = {
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content={SITE_TITLE} />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:type" content="profile" />
+<meta property="profile:first_name" content="Dylan" />
+<meta property="profile:last_name" content="Herthoge" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content={PERSON_NAME} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image.src, Astro.url)} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${PERSON_NAME}, ${JOB_TITLE}`} />
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image.src, Astro.url)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(image.src, Astro.url)} />
 
 <!-- Structured data: Person + WebSite + ProfilePage as one @graph -->
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />

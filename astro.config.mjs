@@ -9,7 +9,7 @@ import cloudflare from '@astrojs/cloudflare';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://dylanherthoge.com',
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith('/sitemap.xml') && !page.endsWith('/sitemap.xml/') })],
 
   // v1: lock the site to the home page. The blog/about/rss routes
   // are deleted from src/pages but redirects catch any old URLs.

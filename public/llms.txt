@@ -1,0 +1,28 @@
+# Dylan Herthoge
+
+> Senior IT Software Engineer at Tire Rack in South Bend, Indiana. Software engineer building customer-facing AI products, AI agents, and the LLM evals and review gates behind them.
+
+## Who he is
+
+- Name: Dylan Herthoge
+- Title: Senior IT Software Engineer at Tire Rack (October 2026 to present). Earlier at Tire Rack: Full Stack Engineer II (July 2024 to October 2026) and Junior Full Stack Developer (July 2023 to July 2024).
+- Location: South Bend, Indiana, United States
+- Education: B.S. in Computer Science, Indiana University, minor in mathematics (2023)
+- Certifications: AWS Certified DevOps Engineer (Professional), AWS Certified Solutions Architect (Associate), and AWS Certified Machine Learning (Specialty)
+
+## What he builds
+
+- A customer-facing AI shopping assistant on the Tire Rack retail site: he led its technical build and release, including page-aware answers, order lookup, and hand-off to a live rep.
+- An AI quality system: a tester browser extension, a triage inbox that clusters feedback from testers, customers, and automated judges (LLM-as-judge), and an eval gate required before merge.
+- AI-assisted engineering with agents: Claude Code agents that take tickets to pull requests, adversarial review before merge, and per-run cost tracking.
+- Production reliability for AI services on AWS: CloudWatch monitoring, alerting, failover testing, and Amazon Bedrock rate limiting.
+
+## Skills
+
+AI agents, Claude Code, Amazon Bedrock (AgentCore), LLM evaluation, Langfuse, prompt engineering, AWS (ECS, Lambda, CloudFormation, DynamoDB, and EventBridge), TypeScript, Node.js, React, and MySQL.
+
+## Links
+
+- [Website](https://dylanherthoge.com/)
+- [LinkedIn](https://www.linkedin.com/in/dylanherthoge)
+- [GitHub](https://github.com/dherthoge)
