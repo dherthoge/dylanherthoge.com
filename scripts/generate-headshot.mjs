@@ -12,16 +12,16 @@ const meta = await sharp(src).metadata();
 if (meta.width !== 2000 || meta.height !== 2500) throw new Error(`crop boxes are set for 2000x2500, got ${meta.width}x${meta.height}`);
 
 // Boxes in source pixels, centred on the face (eyes near y 1030, hair top near 390, chin near 1500).
-const FACE = { left: 290, top: 270, width: 1400, height: 1400 };    // header avatar: head and a little collar
 const PROFILE = { left: 40, top: 60, width: 1900, height: 1900 }; // profile photos: head and shoulders
 
 const out = 'public/img';
 mkdirSync(out, { recursive: true });
-const face = () => sharp(src).extract(FACE);
-for (const px of [36, 72, 108]) {
-	await face().resize(px, px).avif({ quality: 60 }).toFile(`${out}/dylan-herthoge-${px}.avif`);
-	await face().resize(px, px).webp({ quality: 80 }).toFile(`${out}/dylan-herthoge-${px}.webp`);
-	await face().resize(px, px).jpeg({ quality: 82, mozjpeg: true }).toFile(`${out}/dylan-herthoge-${px}.jpg`);
+// Intro portrait: the whole photo in its original 4:5 shape, resized only. 160 and 240 CSS px wide at 1x to 3x.
+for (const w of [160, 240, 320, 480, 720]) {
+	const h = w * 5 / 4;
+	await sharp(src).resize(w, h).avif({ quality: 60 }).toFile(`${out}/dylan-herthoge-4x5-${w}.avif`);
+	await sharp(src).resize(w, h).webp({ quality: 80 }).toFile(`${out}/dylan-herthoge-4x5-${w}.webp`);
+	await sharp(src).resize(w, h).jpeg({ quality: 82, mozjpeg: true }).toFile(`${out}/dylan-herthoge-4x5-${w}.jpg`);
 }
 // Square copy for the JSON-LD Person image.
 await sharp(src).extract(PROFILE).resize(800, 800).jpeg({ quality: 85, mozjpeg: true }).toFile(`${out}/dylan-herthoge-800.jpg`);
