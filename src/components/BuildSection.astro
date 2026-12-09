@@ -13,8 +13,20 @@ const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(BUILD.mailSubject)}`;
 		<p class="ex-label">For example</p>
 		<p><a href={BUILD.exampleHref} rel="noopener">{BUILD.exampleTitle}</a>: {BUILD.example}</p>
 	</div>
-	<a class="cta" href={mail}>{BUILD.cta}</a>
+	<div class="actions">
+		<a class="cta" href={mail}>{BUILD.cta}</a>
+		<button type="button" class="copy" data-email={EMAIL} aria-live="polite">Copy email</button>
+	</div>
 	<p class="addr">{EMAIL}</p>
+	<script>
+		document.querySelectorAll<HTMLButtonElement>('.build .copy').forEach((b) => {
+			b.addEventListener('click', async () => {
+				try { await navigator.clipboard.writeText(b.dataset.email ?? ''); b.textContent = 'Copied'; }
+				catch { b.textContent = b.dataset.email ?? ''; }
+				setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
+			});
+		});
+	</script>
 </section>
 <style>
 	.build { padding: 56px 0 8px; scroll-margin-top: 64px; }
@@ -31,6 +43,10 @@ const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(BUILD.mailSubject)}`;
 	.cta { display: inline-flex; align-items: center; min-height: 44px; margin: 24px 0 0; padding: 0 20px; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; transition: filter 160ms ease, transform 160ms ease; }
 	@media (hover: hover) { .cta:hover { color: var(--bg); filter: brightness(1.08); } }
 	.cta:active { transform: translateY(1px); }
+	.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 0; }
+	.actions .cta { margin: 0; }
+	.copy { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+	@media (hover: hover) { .copy:hover { border-color: var(--accent); } }
 	.addr { margin: 8px 0 0; font-size: 0.875rem; color: var(--ink-faint); }
 	@media (max-width: 559px) { .kinds li { grid-template-columns: 1fr; } }
 </style>
