@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-	<text
-		x="50%"
-		y="53%"
-		text-anchor="middle"
-		dominant-baseline="central"
-		font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif"
-		font-weight="500"
-		font-size="20"
-		letter-spacing="-0.4"
-		fill="#b54b2a">DH</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#2f6a4c"/><path fill="#f6f3ec" d="M21.71 15.76Q21.71 11.99 19.88 10.23Q18.06 8.47 14.76 8.47H10.7L10.35 6.5H15.46Q19.12 6.5 21.53 7.48Q23.95 8.47 25.16 10.46Q26.37 12.46 26.37 15.47Q26.37 18.66 24.95 20.9Q23.53 23.14 21.06 24.32Q18.6 25.5 15.46 25.5H10.35L10.7 23.53H15.07Q17.1 23.53 18.59 22.73Q20.08 21.93 20.89 20.22Q21.71 18.5 21.71 15.76ZM6.23 25.5V24.7L8.37 23.91V8.09L6.23 7.3V6.5H12.82V25.5Z"/></svg>
