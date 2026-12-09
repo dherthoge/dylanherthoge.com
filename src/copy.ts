@@ -15,7 +15,7 @@ export const LEDE =
 export const CURRENT = {
 	title: 'AI shopping assistant at Tire Rack',
 	body:
-		'A conversational shopping assistant on the main retail site. Customers describe what they actually need, like a quiet highway tire for a long commute or something that keeps them on the road and out of a tree lawn in the winter, and get a real recommendation instead of decoding treadwear grades and speed ratings. It now answers questions about the page you are on, looks up orders, and hands off to a live rep. I lead the technical work on it. It handled about 46,000 chats in November 2026, up from about 6,000 in September. It launched to customers in February 2026 and to the whole site in October 2026, with more than 55 production releases since launch.',
+		'A conversational shopping assistant on the main retail site. Customers describe what they actually need, like a quiet highway tire for a long commute or something that keeps them on the road and out of a tree lawn in the winter, and get a real recommendation instead of decoding treadwear grades and speed ratings. It now answers questions about the page you are on, looks up orders, and hands off to a live rep. I lead the technical work on it. It handled about 46,000 chats in November 2026, up from about 6,000 in September. It launched to customers in February 2026 and to the whole site in October 2026. It has had more than 55 production releases since launch.',
 	tryIt: 'Try it: open any tire page on tirerack.com and click Live Chat on the right edge.',
 	// html: same words, with tirerack.com linked to the home page.
 	tryItHtml:
@@ -31,7 +31,7 @@ export const ALSO_BUILDING: Item[] = [
 	},
 	{
 		title: 'Agents that ship real work',
-		body: 'Built an AI-assisted workflow for my own engineering (Claude Code agents that take tickets to pull requests, with review before merge and cost tracking on every run) and share it with my team. My merged pull requests went from about 35 a month to about 200 a month.',
+		body: 'Built an AI-assisted workflow for my own engineering and share it with my team. Claude Code agents take tickets to pull requests. Every change gets a review before merge. Every run tracks its cost. My merged pull requests went from about 35 a month to about 200 a month.',
 	},
 	{
 		title: 'Running it in production',
@@ -43,7 +43,7 @@ export const ON_THE_SIDE: Item[] = [
 	{
 		title: 'Round the Bend',
 		titleHref: 'https://roundthebendnowandthen.com',
-		body: "I built and run the website and online store for my dad's local-history show. Shoppers check out with Square; my family manages products, stock, and shipping labels from an admin I built on Firebase.",
+		body: "I built and run the website and online store for my dad's local-history show. It runs end to end: online checkout, stock that stays in sync, and shipping labels. My family runs the store from an admin I built for them.",
 	},
 ];
 
@@ -52,21 +52,8 @@ export const ON_THE_SIDE: Item[] = [
 export const AGENTS = {
 	label: 'How I work',
 	belief: 'I believe work now gets done through your AI assistant. Every task goes through it.',
-	beliefShort: 'Every task goes through your AI assistant.',
-	how: 'So my engineering work, at my job and on my own projects, runs through one agent system. A ticket goes in. An orchestrator hands it to parallel AI workers, every change gets an independent review before it merges, and a hard spend limit and cost tracking cover every run. Nothing gets built without my go-ahead, and the decisions only I can make come back to me.',
-	measured: 'I built it for my own engineering, and I share it with my team. My merged pull requests went from about 35 a month to about 200 a month.',
-	steps: [
-		{ name: 'Ticket in', text: 'A plain description of the work, with checks a machine can run.' },
-		{ name: 'My go-ahead', text: 'Nothing is built until I approve it.' },
-		{ name: 'Orchestrator', text: 'Splits the work and hands it to workers.' },
-		{ name: 'Parallel workers', text: 'AI workers build at the same time, each on its own copy.' },
-		{ name: 'Independent review', text: 'A separate reviewer checks every change before it merges.' },
-		{ name: 'Merge', text: 'Only reviewed work lands.' },
-	],
-	contexts: [
-		{ name: 'At work', text: 'I use it for my engineering every day.' },
-		{ name: 'On my own projects', text: 'The same system builds my side projects.' },
-	],
+	how: 'I work this way every day at my job and on my own projects. Everything else feeds into it too: notifications, meeting notes, email, and messages. Anything sensitive stays out. I hand a ticket to an orchestrator. It splits the work across parallel AI workers. Each change gets an independent review before it merges. Every run has a spend limit and a cost record. I approve what gets built. Anything that needs my judgment comes back to me.',
+	measured: 'I built it for my own engineering and share it with my team. My merged pull requests went from about 35 a month to about 200 a month.',
 };
 
 // "Build something with me": what I build, one example, one way to reach me.
@@ -74,16 +61,14 @@ export const BUILD = {
 	label: 'Build something with me',
 	title: 'Need something built?',
 	pitch: 'I build websites, integrations, and processes for small businesses and people with a project in mind.',
-	hero: 'I also build websites, integrations, and processes for people who need them.',
 	kinds: [
 		{ name: 'Websites', text: 'A fast site that is easy to update and is yours.' },
 		{ name: 'Integrations', text: 'Connect the tools you already use, like a store, a payment system, and a spreadsheet.' },
-		{ name: 'Processes', text: 'Turn a task you repeat by hand into one a tool handles for you, with AI where it helps.' },
+		{ name: 'Processes', text: 'Turn a task you repeat by hand into one a tool handles for you. I add AI where it helps.' },
 	],
 	exampleTitle: 'Round the Bend',
 	exampleHref: 'https://roundthebendnowandthen.com',
-	example: "the website and online store for my dad's local-history show. Shoppers check out with Square; my family manages products, stock, and shipping labels from a dashboard I built.",
-	howLink: 'I build with the same agent system I use for all my engineering.',
+	example: "the website and online store for my dad's local-history show. It runs end to end: online checkout, stock that stays in sync, and shipping labels. My family runs the store from an admin I built for them.",
 	cta: 'Email me about what you need',
 	mailSubject: 'Something to build',
 };
@@ -95,7 +80,7 @@ export type Proof = { title: string; result: string; href?: string };
 export const PROOF: Proof[] = [
 	{
 		title: 'AI shopping assistant at Tire Rack',
-		result: 'I led the technical build. It handled about 46,000 chats in November 2026, up from about 6,000 in September. It launched to customers in February 2026 and to the whole site in October 2026, with more than 55 production releases since launch.',
+		result: 'I led the technical build. It handled about 46,000 chats in November 2026, up from about 6,000 in September. It launched to customers in February 2026 and to the whole site in October 2026. It has had more than 55 production releases since launch.',
 		href: '#assistant',
 	},
 	{
@@ -104,7 +89,7 @@ export const PROOF: Proof[] = [
 	},
 	{
 		title: 'Agents that ship real work',
-		result: 'Claude Code agents take my tickets to pull requests, with review before merge and cost tracking on every run. I built it for my own engineering and share it with my team. My merged pull requests went from about 35 a month to about 200.',
+		result: 'Claude Code agents take my tickets to pull requests. Each change gets a review before merge. Every run tracks its cost. I built it for my own engineering and share it with my team. My merged pull requests went from about 35 a month to about 200.',
 		href: '#agents',
 	},
 ];

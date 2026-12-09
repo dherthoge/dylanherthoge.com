@@ -4,9 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AgentSection from '../components/AgentSection.astro';
 import BuildSection from '../components/BuildSection.astro';
-import { VARIANT } from '../variant';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { ROLE, EMPLOYER, EMPLOYER_URL, LOCATION, EMAIL, GITHUB, LINKEDIN, CURRENT, ALSO_BUILDING, ON_THE_SIDE, PROOF, BUILD } from '../copy';
+import { ROLE, EMPLOYER, EMPLOYER_URL, LOCATION, EMAIL, GITHUB, LINKEDIN, CURRENT, ALSO_BUILDING, ON_THE_SIDE, PROOF } from '../copy';
 const [roundTheBend] = ON_THE_SIDE;
 const also = [ALSO_BUILDING[0], ALSO_BUILDING[2]];
 ---
@@ -29,7 +28,6 @@ const also = [ALSO_BUILDING[0], ALSO_BUILDING[2]];
 					<p class="role">{ROLE} at <a href={EMPLOYER_URL} rel="noopener">{EMPLOYER}</a> <span class="where">· {LOCATION}</span></p>
 				</div>
 					<p class="lede">I build <span class="nw">customer-facing</span> AI products, and the evals, review steps, and agent tooling that keep them <em>honest.</em></p>
-					{VARIANT === 'B' && <p class="hero-build">{BUILD.hero} <a href="#build">Tell me what you need</a></p>}
 					<ul class="contact" aria-label="Contact">
 						<li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
 						<li><a href={GITHUB} rel="noopener">GitHub</a></li>
@@ -56,8 +54,7 @@ const also = [ALSO_BUILDING[0], ALSO_BUILDING[2]];
 				<p class="try" set:html={CURRENT.tryItHtml} />
 			</section>
 
-			<AgentSection variant={VARIANT} />
-			{VARIANT === 'B' && <BuildSection />}
+			<AgentSection />
 
 			<section id="rtb" class="block" aria-labelledby="rtb-h">
 				<h2 class="label">On the side</h2>
@@ -81,8 +78,7 @@ const also = [ALSO_BUILDING[0], ALSO_BUILDING[2]];
 					</article>
 				))}
 			</section>
-			{VARIANT === 'A' && <BuildSection />}
-			{VARIANT === 'C' && <BuildSection teaser />}
+			<BuildSection />
 		</main>
 		<Footer />
 	</body>
@@ -119,8 +115,6 @@ const also = [ALSO_BUILDING[0], ALSO_BUILDING[2]];
 	@media (hover: hover) { .shot:hover { border-color: var(--accent); } }
 	.shot img { display: block; width: 100%; height: auto; }
 	.block strong { font-weight: 600; color: var(--ink); }
-	.hero-build { grid-column: 1 / -1; margin: 12px 0 0; color: var(--ink-soft); }
-	.hero-build a { color: var(--ink); font-weight: 600; white-space: nowrap; }
 	.entry { margin-top: 20px; }
 	.entry h3 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; line-height: 1.25; }
 	.entry p { margin: 0; color: var(--ink-soft); }
@@ -128,7 +122,7 @@ const also = [ALSO_BUILDING[0], ALSO_BUILDING[2]];
 		.intro { grid-template-columns: 176px 1fr; gap: 0 32px; padding: 40px 0 28px; }
 		.intro { align-items: start; }
 		.portrait { grid-row: 1 / span 3; }
-		.lede, .contact, .hero-build { grid-column: 2; }
+		.lede, .contact { grid-column: 2; }
 		.lede { margin-top: 16px; }
 	}
 	@media (max-width: 379px) { .intro { grid-template-columns: 88px 1fr; gap: 0 16px; } }
