@@ -15,10 +15,10 @@
 - A customer-facing AI shopping assistant on the Tire Rack retail site: he leads the technical work on it and led its launch. It answers questions about the page you are on, looks up orders, and hands off to a live rep. It handled about 46,000 chats in November 2026, up from about 6,000 in September. It launched to customers in February 2026 and to the whole site in October 2026. It has had more than 55 production releases since launch.
 - AI review summarization on the Tire Rack site: he architected and deployed AI summaries of customer product reviews.
 - A quality process for that assistant: about 450 automated test cases across 8 areas must pass before a change merges, and about 1,000 feedback items from about 20 testers, customers, and automated checks have gone through one review queue.
-- An AI-assisted workflow for his own engineering (Claude Code agents that take tickets to pull requests, with review before merge and cost tracking on every run), which he shares with his team. His merged pull requests went from about 35 a month to about 200 a month.
+- One multi-agent Claude Code system that he uses every day at his job and on his own projects. He hands a ticket to an orchestrator. It splits the work across parallel AI workers. Each change gets an independent review before it merges. Every run has a spend limit and a cost record. He approves what gets built. He built it for his own engineering and shares it with his team. His merged pull requests went from about 35 a month to about 200 a month.
 - Reliability work for that assistant on AWS: tested failover to a backup region, alerts that keep paging on-call until someone responds, and traffic limits tuned from real data.
-- Personal project: a multi-agent Claude Code system that runs his side projects end to end. An orchestrator hands tickets to parallel AI workers, every change gets an independent review, and hard spend limits keep cost in check.
 - Round the Bend (https://roundthebendnowandthen.com): he built and runs the website and online store for his dad's local-history show. It runs end to end: online checkout, stock that stays in sync, and shipping labels. His family runs the store from an admin he built for them.
+- Build something with him: he builds websites, integrations, and processes for small businesses and people with a project in mind. Email dylanherthoge@outlook.com about what you need.
 
 ## Skills
 
