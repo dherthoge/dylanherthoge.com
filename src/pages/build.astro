@@ -1,0 +1,22 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BuildSection from '../components/BuildSection.astro';
+import { BUILD } from '../copy';
+import { SITE_TITLE } from '../consts';
+---
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<BaseHead title={`Build with me | ${SITE_TITLE}`} description={BUILD.pitch} tabTitle="Build with me · Dylan Herthoge" bgDark="#121412" bgLight="#f6f3ec" />
+	</head>
+	<body>
+		<Header />
+		<main><BuildSection asPage /></main>
+		<Footer />
+	</body>
+</html>
+<style>
+	main { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+</style>
