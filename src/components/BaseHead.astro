@@ -4,18 +4,23 @@
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import { Font } from 'astro:assets';
-import FallbackImage from '../assets/og-default.png';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, PERSON_NAME, JOB_TITLE, EMPLOYER, ONE_LINE, HEADLINE_TITLE } from '../consts';
 
 interface Props {
 	title: string;
 	description: string;
-	image?: ImageMetadata;
+	/* Share image under public/, 1200x630. */
+	image?: string;
+	/* Page background in each theme, for the mobile browser bar. */
+	/* Browser tab text: specific part first, site name last (house tab rule). */
+	tabTitle?: string;
+	bgDark?: string;
+	bgLight?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const { title, description, tabTitle = `${HEADLINE_TITLE} · ${PERSON_NAME}`, image = '/img/dylan-herthoge-share.jpg', bgDark = '#14110d', bgLight = '#faf7f2' } = Astro.props;
 
 const siteHref = Astro.site?.href;
 
@@ -26,7 +31,7 @@ const schema = {
 			'@type': 'WebSite',
 			'@id': `${siteHref}#website`,
 			url: siteHref,
-			name: SITE_TITLE,
+			name: PERSON_NAME,
 			description: SITE_DESCRIPTION,
 			inLanguage: 'en-US',
 		},
@@ -40,27 +45,43 @@ const schema = {
 		{
 			'@type': 'Person',
 			'@id': `${siteHref}#person`,
-			name: 'Dylan Herthoge',
+			name: PERSON_NAME,
+			image: {
+				'@type': 'ImageObject',
+				url: new URL('/img/dylan-herthoge-800.jpg', Astro.site).href,
+				width: 800,
+				height: 800,
+				caption: PERSON_NAME,
+			},
 			givenName: 'Dylan',
 			familyName: 'Herthoge',
 			url: siteHref,
-			jobTitle: 'Full-Stack Developer II',
+			jobTitle: JOB_TITLE,
 			worksFor: {
 				'@type': 'Organization',
-				name: 'Tire Rack',
+				name: EMPLOYER,
 				url: 'https://www.tirerack.com',
 			},
-			description: SITE_DESCRIPTION,
+			description: ONE_LINE,
 			knowsAbout: [
-				'Software engineering',
+				'AI agents',
 				'Conversational AI',
-				'E-commerce',
-				'Full-stack web development',
+				'LLM evaluation',
+				'AI-assisted software development',
+				'Claude Code',
+				'Amazon Bedrock',
+				'Amazon Web Services',
 				'TypeScript',
-				'Astro',
 			],
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Mishawaka',
+				addressRegion: 'IN',
+				addressCountry: 'US',
+			},
 			homeLocation: {
 				'@type': 'Place',
+				name: 'Mishawaka, IN',
 				address: {
 					'@type': 'PostalAddress',
 					addressLocality: 'Mishawaka',
@@ -68,6 +89,21 @@ const schema = {
 					addressCountry: 'US',
 				},
 			},
+			alumniOf: {
+				'@type': 'CollegeOrUniversity',
+				name: 'Indiana University',
+				url: 'https://www.iu.edu',
+			},
+			hasCredential: [
+				'AWS Certified DevOps Engineer - Professional',
+				'AWS Certified Solutions Architect - Associate',
+				'AWS Certified Machine Learning - Specialty',
+			].map((name) => ({
+				'@type': 'EducationalOccupationalCredential',
+				name,
+				credentialCategory: 'certification',
+				recognizedBy: { '@type': 'Organization', name: 'Amazon Web Services' },
+			})),
 			sameAs: [
 				'https://github.com/dherthoge',
 				'https://www.linkedin.com/in/dylanherthoge',
@@ -84,7 +120,7 @@ const schema = {
 <!-- theme-color sets the iOS Safari / Android Chrome chrome color so the
      status bar and bottom safe-area match the page background. Updated
      dynamically in the pre-paint script + the toggle handler. -->
-<meta name="theme-color" id="theme-color-meta" content="#14110d" />
+<meta name="theme-color" id="theme-color-meta" content={bgDark} data-dark={bgDark} data-light={bgLight} />
 
 <!-- Theme: set data-theme BEFORE first paint to avoid a flash of wrong theme.
      Default to dark for new visitors; respect localStorage if they've toggled. -->
@@ -95,7 +131,7 @@ const schema = {
 			var theme = stored || 'dark';
 			document.documentElement.setAttribute('data-theme', theme);
 			var meta = document.getElementById('theme-color-meta');
-			if (meta) meta.setAttribute('content', theme === 'dark' ? '#14110d' : '#faf7f2');
+			if (meta) meta.setAttribute('content', meta.getAttribute('data-' + theme));
 		} catch (e) {
 			document.documentElement.setAttribute('data-theme', 'dark');
 		}
@@ -108,10 +144,11 @@ const schema = {
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
-<link rel="apple-touch-icon" sizes="192x192" href="/favicon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <meta name="apple-mobile-web-app-title" content="Dylan H." />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="sitemap" href="/sitemap.xml" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 
 <!-- Fonts: served from our own origin (Astro bundles them at build time).
      Preload the WOFF2 so they're available for first paint. -->
@@ -125,32 +162,40 @@ const schema = {
 <link rel="canonical" href={canonicalURL} />
 
 <!-- Primary Meta Tags -->
-<title>{title}</title>
+<!-- Tab title follows the house rule (specific part first, site name last, DEV marker locally);
+     og:title and meta title keep the full name-first line for previews and search. -->
+<title>{`${import.meta.env.DEV ? 'DEV · ' : ''}${tabTitle}`}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content={SITE_TITLE} />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:type" content="profile" />
+<meta property="profile:first_name" content="Dylan" />
+<meta property="profile:last_name" content="Herthoge" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content={PERSON_NAME} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image.src, Astro.url)} />
+<meta property="og:image" content={new URL(image, Astro.site)} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`Photo of ${PERSON_NAME}, ${JOB_TITLE} at ${EMPLOYER}`} />
+<meta property="og:image:type" content="image/jpeg" />
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image.src, Astro.url)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={new URL(image, Astro.site)} />
+<meta name="twitter:image:alt" content={`Photo of ${PERSON_NAME}, ${JOB_TITLE} at ${EMPLOYER}`} />
 
 <!-- Structured data: Person + WebSite + ProfilePage as one @graph -->
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
 <!-- Register the service worker so Chrome/Edge consider the site
-     PWA-installable (sw.js is intentionally passthrough — see the file). -->
+     PWA-installable (sw.js is intentionally passthrough, see the file). -->
 <script is:inline>
 	if ('serviceWorker' in navigator) {
 		window.addEventListener('load', () => {

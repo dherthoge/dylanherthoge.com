@@ -10,7 +10,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "generate-types": "wrangler types"
+    "generate-types": "wrangler types",
+    "check:link-preview": "node scripts/check-link-preview.mjs https://dylanherthoge.com/ --site-name \"Dylan Herthoge\"",
+    "images:headshot": "node scripts/generate-headshot.mjs",
+    "images:share": "node scripts/generate-og-image.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.5.1",

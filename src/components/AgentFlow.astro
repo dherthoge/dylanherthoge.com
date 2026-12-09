@@ -1,0 +1,103 @@
+---
+// One agent system, at work and on my own projects: ticket in, my go-ahead, orchestrator,
+// parallel workers, independent review, merge, inside a hard spend limit with cost tracked
+// on every run. Generic labels only. Wide drawing for desktop, tall one for phones.
+const label = 'A ticket comes in and waits for my go-ahead. An orchestrator hands it to parallel AI workers. Every change passes an independent review, which can send it back, before it merges. Decisions only I can make come back to me. A hard spend limit covers the whole run, and cost is tracked on every run.';
+---
+<div class="flow">
+<svg class="wide" viewBox="0 0 720 316" role="img" aria-label={label}>
+	<defs>
+		<marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="head" /></marker>
+		<marker id="ahx" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="headx" /></marker>
+	</defs>
+	<rect x="166" y="40" width="460" height="264" rx="12" class="limit" />
+	<text x="610" y="292" class="cap" text-anchor="end">Hard spend limit</text>
+
+	<rect x="16" y="22" width="88" height="40" rx="20" class="node me" /><text x="60" y="47" class="lbl" text-anchor="middle">Me</text>
+	<path d="M60 62 C 60 120, 134 112, 134 150" class="human" marker-end="url(#ahx)" />
+	<path d="M210 148 C 210 92, 160 42, 108 42" class="human" marker-end="url(#ahx)" />
+	<text x="118" y="16" class="note x">Decisions only I make come back to me</text>
+
+	<rect x="16" y="148" width="88" height="44" rx="8" class="node" /><text x="60" y="175" class="lbl" text-anchor="middle">Ticket</text>
+	<path d="M104 170 L 120 170" class="wire" />
+	<path d="M134 156 L 148 170 L 134 184 L 120 170 z" class="gate" />
+	<text x="150" y="212" class="note x" text-anchor="end">My go-ahead</text>
+	<path d="M148 170 L 180 170" class="wire" marker-end="url(#ah)" />
+
+	<rect x="182" y="148" width="116" height="44" rx="8" class="node strong" /><text x="240" y="175" class="lbl" text-anchor="middle">Orchestrator</text>
+	{[90, 148, 206].map((y, i) => (
+		<g>
+			<path d={`M298 170 C 324 170, 322 ${y + 22}, 346 ${y + 22}`} class="wire" marker-end="url(#ah)" />
+			<rect x="348" y={y} width="108" height="44" rx="8" class="node" />
+			<text x="402" y={y + 27} class="lbl" text-anchor="middle">Worker {i + 1}</text>
+			<path d={`M456 ${y + 22} C 480 ${y + 22}, 478 170, 498 170`} class="wire" marker-end="url(#ah)" />
+		</g>
+	))}
+	<rect x="500" y="148" width="112" height="44" rx="8" class="node" />
+	<text x="556" y="166" class="lbl" text-anchor="middle">Independent</text><text x="556" y="182" class="lbl" text-anchor="middle">review</text>
+	<path d="M556 148 C 556 76, 430 62, 404 88" class="wire back" marker-end="url(#ah)" />
+	<text x="566" y="114" class="note">Sent back</text><text x="566" y="129" class="note">if it fails</text>
+	<path d="M612 170 L 638 170" class="wire" marker-end="url(#ah)" />
+	<rect x="640" y="148" width="68" height="44" rx="8" class="node strong" /><text x="674" y="175" class="lbl" text-anchor="middle">Merge</text>
+
+	<rect x="182" y="262" width="320" height="28" rx="6" class="ledger" />
+	<text x="342" y="281" class="note" text-anchor="middle">Cost tracked on every run</text>
+	<path d="M240 192 L 240 262" class="tick" /><path d="M402 250 L 402 262" class="tick" /><path d="M556 192 L 556 240 L 502 262" class="tick" />
+</svg>
+<svg class="tall" viewBox="0 0 320 540" role="img" aria-label={label}>
+	<defs>
+		<marker id="aht" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="head" /></marker>
+		<marker id="ahtx" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" class="headx" /></marker>
+	</defs>
+	<rect x="100" y="8" width="120" height="40" rx="8" class="node" /><text x="160" y="33" class="lbl" text-anchor="middle">Ticket</text>
+	<path d="M160 48 L 160 62" class="wire" />
+	<path d="M160 62 L 174 76 L 160 90 L 146 76 z" class="gate" />
+	<text x="136" y="80" class="note x" text-anchor="end">My go-ahead</text>
+	<rect x="236" y="58" width="72" height="36" rx="18" class="node me" /><text x="272" y="81" class="lbl" text-anchor="middle">Me</text>
+	<path d="M236 76 L 178 76" class="human" marker-end="url(#ahtx)" />
+	<path d="M222 166 C 272 166, 272 130, 272 98" class="human" marker-end="url(#ahtx)" />
+	<text x="262" y="132" class="note x" text-anchor="end">My calls</text>
+	<path d="M160 90 L 160 142" class="wire" marker-end="url(#aht)" />
+
+	<rect x="8" y="112" width="304" height="352" rx="12" class="limit" />
+	<text x="22" y="134" class="cap">Hard spend limit</text>
+	<rect x="100" y="144" width="120" height="44" rx="8" class="node strong" /><text x="160" y="171" class="lbl" text-anchor="middle">Orchestrator</text>
+	{[18, 116, 214].map((x, i) => (
+		<g>
+			<path d={`M160 188 C 160 210, ${x + 44} 206, ${x + 44} 230`} class="wire" marker-end="url(#aht)" />
+			<rect x={x} y="232" width="88" height="44" rx="8" class="node" />
+			<text x={x + 44} y="259" class="lbl" text-anchor="middle">Worker {i + 1}</text>
+			<path d={`M${x + 44} 276 C ${x + 44} 300, 160 296, 160 318`} class="wire" marker-end="url(#aht)" />
+		</g>
+	))}
+	<rect x="90" y="320" width="140" height="44" rx="8" class="node" /><text x="160" y="347" class="lbl" text-anchor="middle">Independent review</text>
+	<path d="M230 342 C 300 342, 300 300, 286 280" class="wire back" marker-end="url(#aht)" />
+	<text x="300" y="380" class="note" text-anchor="end">Sent back if it fails</text>
+	<rect x="18" y="404" width="120" height="44" rx="6" class="ledger" />
+	<text x="78" y="422" class="note" text-anchor="middle">Cost tracked</text><text x="78" y="438" class="note" text-anchor="middle">on every run</text>
+	<path d="M90 352 C 70 364, 78 384, 78 404" class="tick" />
+	<path d="M160 364 L 160 484" class="wire" marker-end="url(#aht)" />
+	<rect x="110" y="486" width="100" height="44" rx="8" class="node strong" /><text x="160" y="513" class="lbl" text-anchor="middle">Merge</text>
+</svg>
+</div>
+<style>
+	.flow svg { display: block; width: 100%; height: auto; }
+	.flow .tall { display: none; max-width: 380px; margin: 0 auto; }
+	@media (max-width: 559px) { .flow .wide { display: none; } .flow .tall { display: block; } }
+	.limit { fill: none; stroke: var(--accent); stroke-dasharray: 6 6; stroke-width: 1.5; }
+	.cap { font-family: var(--font-body); font-size: 13px; font-weight: 600; fill: var(--accent); }
+	.node { fill: var(--bg-raise); stroke: var(--rule); stroke-width: 1.5; }
+	.strong { stroke: var(--accent); }
+	.me { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+	.gate { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+	.lbl { font-family: var(--font-body); font-size: 13px; fill: var(--ink); }
+	.note { font-family: var(--font-body); font-size: 12px; fill: var(--ink-soft); }
+	.note.x { fill: var(--ink); font-weight: 600; }
+	.wire { fill: none; stroke: var(--ink-faint); stroke-width: 1.5; }
+	.back { stroke-dasharray: 3 4; }
+	.human { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 4; stroke-linecap: round; }
+	.head { fill: var(--ink-faint); }
+	.headx { fill: var(--ink); }
+	.ledger { fill: none; stroke: var(--ink-faint); stroke-width: 1; }
+	.tick { fill: none; stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 1 3; }
+</style>

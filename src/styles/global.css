@@ -1,194 +1,44 @@
-/*
-  Editorial aesthetic — serif display, restrained palette, generous typography.
-  Fonts (Fraunces + Inter Tight) are loaded via <link> in BaseHead.astro
-  so they don't block on this stylesheet being parsed first.
-*/
-
+/* Option A, editorial: a serif column with a margin of labels, like a well-set essay. */
 :root {
-	--cream: #faf7f2;
-	--cream-deep: #f2ede3;
-	--ink: #1a1814;
-	--ink-soft: #4a4640;
-	/* --ink-faint darkened from #8a8378 to clear WCAG AA contrast (4.5:1)
-	   against the cream background. */
-	--ink-faint: #6a6155;
-	--rust: #b54b2a;
-	--rust-deep: #8a3618;
-	--rule: rgba(26, 24, 20, 0.12);
-
-	/* --font-display and --font-body are set by Astro's <Font> component
-	   via the integration config in astro.config.mjs. */
-
+	--bg: #f6f3ec;
+	--bg-raise: #ece7dc;
+	--ink: #1c1b18;
+	--ink-soft: #45423b;
+	--ink-faint: #625e55;
+	--accent: #2f6a4c;
+	--rule: rgba(28, 27, 24, 0.14);
 	color-scheme: light;
 }
-
-[data-theme="dark"] {
-	--cream: #14110d;
-	--cream-deep: #1f1b15;
-	--ink: #e8e2d6;
-	--ink-soft: #b8b1a3;
-	/* --ink-faint brightened from #7a7567 so small caps labels and asides
-	   pass WCAG AA against the dark background. */
-	--ink-faint: #9a9285;
-	--rust: #d0664a;
-	--rust-deep: #b54b2a;
-	--rule: rgba(232, 226, 214, 0.12);
-
+[data-theme='dark'] {
+	--bg: #121412;
+	--bg-raise: #1b1e1b;
+	--ink: #e9e6de;
+	--ink-soft: #bdb9ae;
+	--ink-faint: #9a978d;
+	--accent: #8cc4a3;
+	--rule: rgba(233, 230, 222, 0.14);
 	color-scheme: dark;
 }
-
-* {
-	box-sizing: border-box;
-}
-
-html {
-	overscroll-behavior-y: none;
-	/* Intentionally no background. Per CSS spec, the body's background
-	   propagates to the canvas when html has no background of its own —
-	   so the whole viewport renders in body's color, with no gap for
-	   Dark Reader (or any other extension) to paint a different shade. */
-}
-
+* { box-sizing: border-box; }
+html, body { overscroll-behavior: none; }
+@media (max-width: 719px) { html, body { overscroll-behavior-y: auto; overscroll-behavior-x: none; } }
 body {
-	font-family: var(--font-body);
 	margin: 0;
-	padding: 0;
-	text-align: left;
-	background: var(--cream);
+	background: var(--bg);
 	color: var(--ink);
-	font-size: 18px;
+	font-family: var(--font-body);
+	font-size: 17px;
 	line-height: 1.65;
 	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-	font-feature-settings: 'ss01', 'cv11';
+	text-rendering: optimizeLegibility;
 }
-
-main {
-	width: 680px;
-	max-width: calc(100% - 3em);
-	margin: auto;
-	padding: 1.5em 1em 1.5em;
-}
-
-h1, h2, h3, h4, h5, h6 {
-	font-family: var(--font-display);
-	font-weight: 500;
-	color: var(--ink);
-	line-height: 1.05;
-	letter-spacing: -0.015em;
-	margin: 0 0 0.5rem 0;
-}
-
-h1 { font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 400; }
-h2 { font-size: 1.05rem; font-weight: 600; }
-h3 { font-size: 1.6rem; }
-
-strong, b { font-weight: 600; color: var(--ink); }
-
-a {
-	color: var(--ink);
-	text-decoration: none;
-	background-image: linear-gradient(var(--rust), var(--rust));
-	background-size: 100% 1px;
-	background-repeat: no-repeat;
-	background-position: 0 100%;
-	transition: background-size 0.2s ease, color 0.2s ease;
-	padding-bottom: 1px;
-}
-@media (hover: hover) {
-	a:hover {
-		color: var(--rust);
-	}
-}
-
-:focus-visible {
-	outline: 2px solid var(--rust);
-	outline-offset: 3px;
-	border-radius: 2px;
-}
-
-/* Theme toggle: show moon in light mode, sun in dark mode.
-   Lives in global.css (not Header.astro's scoped <style>) so the
-   [data-theme] selector on <html> reliably matches. */
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; transition: color 160ms ease, text-decoration-color 160ms ease; }
+@media (hover: hover) { a:hover { color: var(--accent); } }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: none; color: var(--ink); cursor: pointer; border-radius: 8px; transition: color 160ms ease, background-color 160ms ease; }
+@media (hover: hover) { .theme-toggle:hover { color: var(--accent); background: var(--bg-raise); } }
+.theme-toggle:active { background: var(--rule); }
 .theme-toggle .sun { display: none; }
-.theme-toggle .moon { display: block; }
-[data-theme="dark"] .theme-toggle .moon { display: none; }
-[data-theme="dark"] .theme-toggle .sun { display: block; }
-
-p {
-	margin: 0 0 1.25em 0;
-	max-width: 62ch;
-}
-
-.prose p { margin-bottom: 1.5em; }
-
-img { max-width: 100%; height: auto; }
-
-code {
-	font-family: ui-monospace, 'SF Mono', Menlo, monospace;
-	font-size: 0.9em;
-	padding: 1px 6px;
-	background: var(--cream-deep);
-	border-radius: 2px;
-}
-
-pre {
-	padding: 1.5em;
-	background: var(--cream-deep);
-	border-radius: 4px;
-	overflow-x: auto;
-}
-pre > code { all: unset; }
-
-blockquote {
-	border-left: 2px solid var(--rust);
-	padding: 0 0 0 1.25em;
-	margin: 1.5em 0;
-	font-style: italic;
-	color: var(--ink-soft);
-}
-
-hr {
-	border: none;
-	border-top: 1px solid var(--rule);
-	margin: 2em 0;
-}
-
-/* Editorial small-caps label */
-.eyebrow {
-	font-family: var(--font-body);
-	font-size: 0.75rem;
-	font-weight: 600;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-	color: var(--ink-faint);
-}
-
-/* Hairline rule used after display heading */
-.rule {
-	display: block;
-	width: 3em;
-	height: 2px;
-	background: var(--ink);
-	border: 0;
-	margin: 1em 0;
-}
-
-@media (max-width: 720px) {
-	body { font-size: 17px; }
-	main { padding: 2.5em 1em 4em; }
-}
-
-.sr-only {
-	border: 0;
-	padding: 0;
-	margin: 0;
-	position: absolute !important;
-	height: 1px;
-	width: 1px;
-	overflow: hidden;
-	clip: rect(1px 1px 1px 1px);
-	clip: rect(1px, 1px, 1px, 1px);
-	clip-path: inset(50%);
-	white-space: nowrap;
-}
+[data-theme='dark'] .theme-toggle .sun { display: block; }
+[data-theme='dark'] .theme-toggle .moon { display: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: opacity 160ms ease !important; } }

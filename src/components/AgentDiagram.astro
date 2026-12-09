@@ -1,0 +1,28 @@
+---
+// How the personal multi-agent system moves a ticket: drawn from the copy, not a product screenshot.
+---
+<svg class="diagram" viewBox="0 0 560 300" role="img" aria-label="An orchestrator hands tickets to three parallel AI workers; each change passes an independent review before it merges, all under a hard spend limit.">
+	<rect x="8" y="8" width="544" height="284" rx="12" class="limit" />
+	<text x="28" y="36" class="cap">Hard spend limit</text>
+	<rect x="28" y="124" width="124" height="52" rx="8" class="node strong" /><text x="90" y="155" class="lbl" text-anchor="middle">Orchestrator</text>
+	{[70, 124, 178].map((y, i) => (
+		<g>
+			<path d={`M152 150 C 180 150, 180 ${y + 26}, 208 ${y + 26}`} class="wire" />
+			<rect x="208" y={y} width="112" height="52" rx="8" class="node" />
+			<text x="264" y={y + 31} class="lbl" text-anchor="middle">Worker {i + 1}</text>
+			<path d={`M320 ${y + 26} C 348 ${y + 26}, 348 150, 376 150`} class="wire" />
+		</g>
+	))}
+	<rect x="376" y="124" width="72" height="52" rx="8" class="node" /><text x="412" y="155" class="lbl" text-anchor="middle">Review</text>
+	<path d="M448 150 L 468 150" class="wire" />
+	<rect x="468" y="124" width="64" height="52" rx="8" class="node strong" /><text x="500" y="155" class="lbl" text-anchor="middle">Merge</text>
+</svg>
+<style>
+	.diagram { display: block; width: 100%; height: auto; }
+	.limit { fill: none; stroke: var(--accent); stroke-dasharray: 6 6; stroke-width: 1.5; }
+	.cap { font-family: var(--font-body); font-size: 13px; fill: var(--accent); }
+	.node { fill: var(--bg-raise); stroke: var(--rule); stroke-width: 1.5; }
+	.strong { stroke: var(--accent); }
+	.lbl { font-family: var(--font-body); font-size: 13px; fill: var(--ink); }
+	.wire { fill: none; stroke: var(--ink-faint); stroke-width: 1.5; }
+</style>

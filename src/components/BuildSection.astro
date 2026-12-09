@@ -1,0 +1,52 @@
+---
+import { BUILD, EMAIL } from '../copy';
+const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(BUILD.mailSubject)}`;
+---
+<section id="build" class="build" aria-labelledby="build-h">
+	<h2 class="label">{BUILD.label}</h2>
+	<h3 id="build-h" class="title">{BUILD.title}</h3>
+	<p class="pitch">{BUILD.pitch}</p>
+	<ul class="kinds">
+		{BUILD.kinds.map((k) => (<li><h4>{k.name}</h4><p>{k.text}</p></li>))}
+	</ul>
+	<div class="example">
+		<p class="ex-label">For example</p>
+		<p><a href={BUILD.exampleHref} rel="noopener">{BUILD.exampleTitle}</a>: {BUILD.example}</p>
+	</div>
+	<div class="actions">
+		<a class="cta" href={mail}>{BUILD.cta}</a>
+		<button type="button" class="copy" data-email={EMAIL} aria-live="polite">Copy email</button>
+	</div>
+	<p class="addr">{EMAIL}</p>
+	<script>
+		document.querySelectorAll<HTMLButtonElement>('.build .copy').forEach((b) => {
+			b.addEventListener('click', async () => {
+				try { await navigator.clipboard.writeText(b.dataset.email ?? ''); b.textContent = 'Copied'; }
+				catch { b.textContent = b.dataset.email ?? ''; }
+				setTimeout(() => { b.textContent = 'Copy email'; }, 2000);
+			});
+		});
+	</script>
+</section>
+<style>
+	.build { padding: 56px 0 8px; scroll-margin-top: 64px; }
+	.label { margin: 0 0 12px; font-family: var(--font-body); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint); }
+	.title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.75rem; line-height: 1.18; letter-spacing: -0.01em; }
+	.pitch { margin: 12px 0 0; color: var(--ink-soft); font-size: 1.0625rem; }
+	.kinds { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+	.kinds li { display: grid; grid-template-columns: 160px 1fr; gap: 4px 20px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+	.kinds h4 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 1.125rem; }
+	.kinds p { margin: 0; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.45; }
+	.example { margin: 20px 0 0; padding-left: 16px; box-shadow: inset 2px 0 0 var(--accent); }
+	.example p { margin: 0; color: var(--ink-soft); }
+	.ex-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-faint) !important; margin-bottom: 4px !important; }
+	.cta { display: inline-flex; align-items: center; min-height: 44px; margin: 24px 0 0; padding: 0 20px; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; transition: filter 160ms ease, transform 160ms ease; }
+	@media (hover: hover) { .cta:hover { color: var(--bg); filter: brightness(1.08); } }
+	.cta:active { transform: translateY(1px); }
+	.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 24px 0 0; }
+	.actions .cta { margin: 0; }
+	.copy { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+	@media (hover: hover) { .copy:hover { border-color: var(--accent); } }
+	.addr { margin: 8px 0 0; font-size: 0.875rem; color: var(--ink-faint); }
+	@media (max-width: 559px) { .kinds li { grid-template-columns: 1fr; } }
+</style>
