@@ -6,7 +6,7 @@ import AgentSection from '../components/AgentSection.astro';
 import BuildSection from '../components/BuildSection.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { ROLE, EMPLOYER, EMPLOYER_URL, LOCATION, EMAIL, GITHUB, LINKEDIN, CURRENT, ALSO_BUILDING, ON_THE_SIDE, PROOF } from '../copy';
-const [roundTheBend] = ON_THE_SIDE;
+const [roundTheBend, ...sideProjects] = ON_THE_SIDE;
 const also = [ALSO_BUILDING[0], ALSO_BUILDING[2]];
 ---
 <!doctype html>
@@ -67,6 +67,17 @@ const also = [ALSO_BUILDING[0], ALSO_BUILDING[2]];
 					</picture>
 				</a>
 				<p>{roundTheBend.body}</p>
+				{sideProjects.map((i) => (
+					<article class="entry">
+						<h3>{i.titleHref ? <a href={i.titleHref}>{i.title}</a> : i.title}</h3>
+						<p>{i.body}</p>
+						{i.links && (
+							<ul class="links">
+								{i.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+							</ul>
+						)}
+					</article>
+				))}
 			</section>
 
 			<section id="also" class="block" aria-labelledby="also-h">
@@ -118,6 +129,8 @@ const also = [ALSO_BUILDING[0], ALSO_BUILDING[2]];
 	.entry { margin-top: 20px; }
 	.entry h3 { margin: 0 0 4px; font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; line-height: 1.25; }
 	.entry p { margin: 0; color: var(--ink-soft); }
+	.links { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 0.9375rem; }
+	.links a { display: inline-block; padding: 10px 0; color: var(--ink-soft); }
 	@media (min-width: 760px) {
 		.intro { grid-template-columns: 176px 1fr; gap: 0 32px; padding: 40px 0 28px; }
 		.intro { align-items: start; }

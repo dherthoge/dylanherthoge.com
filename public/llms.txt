@@ -18,6 +18,7 @@
 - One multi-agent Claude Code system that he uses every day at his job and on his own projects. He hands a ticket to an orchestrator. It splits the work across parallel AI workers. Each change gets an independent review before it merges. Every run has a spend limit and a cost record. He approves what gets built. He built it for his own engineering and shares it with his team. His merged pull requests went from about 35 a month to about 200 a month.
 - Reliability work for that assistant on AWS: tested failover to a backup region, alerts that keep paging on-call until someone responds, and traffic limits tuned from real data.
 - Round the Bend (https://roundthebendnowandthen.com): he built and runs the website and online store for his dad's local-history show. It runs end to end: online checkout, stock that stays in sync, and shipping labels. His family runs the store from an admin he built for them.
+- 8BitDo controllers on the Wii (https://github.com/dherthoge/snes9xgx/tree/8bitdo-2c and https://github.com/dherthoge/fceugx/tree/8bitdo-2c): he patched two Wii emulators, Snes9x GX and FCE Ultra GX, so an 8BitDo Ultimate 2C works over its USB dongle. Up to four pads can play at once.
 - Build something with him: he builds websites, integrations, and processes for small businesses and people with a project in mind. Email dylanherthoge@outlook.com about what you need.
 
 ## Skills

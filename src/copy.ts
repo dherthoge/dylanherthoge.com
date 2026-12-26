@@ -22,7 +22,7 @@ export const CURRENT = {
 		'Try it: open any tire page on <a href="https://www.tirerack.com" rel="noopener">tirerack.com</a> and click Live Chat on the right edge.',
 };
 
-export type Item = { title: string; titleHref?: string; body: string };
+export type Item = { title: string; titleHref?: string; body: string; links?: { label: string; href: string }[] };
 
 export const ALSO_BUILDING: Item[] = [
 	{
@@ -44,6 +44,15 @@ export const ON_THE_SIDE: Item[] = [
 		title: 'Round the Bend',
 		titleHref: 'https://roundthebendnowandthen.com',
 		body: "I built and run the website and online store for my dad's local-history show. It runs end to end: online checkout, stock that stays in sync, and shipping labels. My family runs the store from an admin I built for them.",
+	},
+	{
+		title: '8BitDo controllers on the Wii',
+		titleHref: 'https://github.com/dherthoge/snes9xgx/tree/8bitdo-2c',
+		body: 'I patched two Wii emulators so an 8BitDo Ultimate 2C works over its USB dongle. Snes9x GX already read one Xbox 360 pad. I added the 8BitDo and let up to four pads play at once. FCE Ultra GX read no USB pads. I ported the same driver to it. Both patches are open on GitHub.',
+		links: [
+			{ label: 'Snes9x GX patch', href: 'https://github.com/dherthoge/snes9xgx/tree/8bitdo-2c' },
+			{ label: 'FCE Ultra GX patch', href: 'https://github.com/dherthoge/fceugx/tree/8bitdo-2c' },
+		],
 	},
 ];
 
